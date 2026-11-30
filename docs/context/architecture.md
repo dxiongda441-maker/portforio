@@ -17,7 +17,7 @@ _headers                    Cloudflare 用の HTTP ヘッダー。GitHub Pages �
 wrangler.jsonc / .assetsignore  Cloudflare 用の設定と、配信しないファイルの一覧（0009）
 404.html                    404 ページ
 robots.txt / sitemap.xml    クローラ向け
-CLAUDE.md / docs/           このプロジェクトの記憶（docs/chats.md = チャット別の成果物一覧）
+CLAUDE.md / docs/           このプロジェクトの記憶
 assets/
   favicon.svg               ファビコン
   apple-touch-icon.png
@@ -122,7 +122,7 @@ git show 76ace1e:main.js
   データ仕様は `projects/country-quiz/DATA_FORMAT.md` に独立して記載。
   国データは mledoze/countries 由来（ODbL-1.0）。**ライセンス表記を消さないこと。**
 - `contracts` は `data.js` にデータを分離。
-- 各作品フォルダに `README.md`（概要・ファイルの役割・編集時の注意）がある。どのチャットで作ったかは `docs/chats.md`。
+- 各作品フォルダに `README.md`（概要・ファイルの役割・編集時の注意）がある。どのチャットで作ったかは非公開の `ai-office` の `AI-share/チャット台帳.md`。
 - `cafe-lp` は架空のカフェの LP。`index.html` + `styles.css` のみで JS なし。LP の型との対応は同フォルダの `README.md`。
 - `glow-log` は体重・写真・肌の記録 PWA。写真を含む全データを IndexedDB（DB名 `glow-log`）に置き、外部へ送らない。設計図は同フォルダの `README.md`、経緯は `docs/decisions/0010`。
 - `maru-log` は仕事・副業・趣味・学びの習慣を毎日 ○△× で付ける記録帳 PWA。記録は IndexedDB（DB名 `maru-log`）だけに置き外部へ送らない。項目は設定で増減でき、初期値は `app.js` の `DEFAULT_ITEMS`。経緯は `docs/decisions/0011`。

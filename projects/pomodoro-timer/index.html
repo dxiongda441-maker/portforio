@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>ポモドーロタイマー</title>
+    <meta name="description" content="25分集中・5分休憩を繰り返すポモドーロ・テクニック用のタイマー。">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://dxiongda441-maker.github.io/portforio/projects/pomodoro-timer/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:site_name" content="オルタ Portfolio">
+    <meta property="og:title" content="ポモドーロタイマー">
+    <meta property="og:description" content="25分集中・5分休憩を繰り返すポモドーロ・テクニック用のタイマー。">
+    <meta property="og:url" content="https://dxiongda441-maker.github.io/portforio/projects/pomodoro-timer/">
+    <meta property="og:image" content="https://dxiongda441-maker.github.io/portforio/assets/portfolio/pomodoro-timer.jpg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="800">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ポモドーロタイマー">
+    <meta name="twitter:description" content="25分集中・5分休憩を繰り返すポモドーロ・テクニック用のタイマー。">
+    <meta name="twitter:image" content="https://dxiongda441-maker.github.io/portforio/assets/portfolio/pomodoro-timer.jpg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="portfolio-back" href="../../"><span aria-hidden="true">←</span> オルタのポートフォリオへ戻る</a>
+    <div class="container">
+        <header>
+            <h1>🍅 ポモドーロタイマー</h1>
+            <p class="subtitle">集中力を高める25分間の作業タイマー</p>
+        </header>
+
+        <main class="timer-container">
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="work">作業</button>
+                <button class="mode-btn" data-mode="short-break">短い休憩</button>
+                <button class="mode-btn" data-mode="long-break">長い休憩</button>
+            </div>
+
+            <div class="timer-display">
+                <div class="time-circle">
+                    <svg class="progress-ring" width="300" height="300">
+                        <circle class="progress-ring-background" cx="150" cy="150" r="140"></circle>
+                        <circle class="progress-ring-progress" cx="150" cy="150" r="140"></circle>
+                    </svg>
+                    <div class="time-text">
+                        <span class="minutes">25</span>
+                        <span class="separator">:</span>
+                        <span class="seconds">00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="control-btn start-btn" id="startBtn">
+                    <span class="btn-icon">▶️</span>
+                    <span class="btn-text">開始</span>
+                </button>
+                <button class="control-btn pause-btn" id="pauseBtn" style="display: none;">
+                    <span class="btn-icon">⏸️</span>
+                    <span class="btn-text">一時停止</span>
+                </button>
+                <button class="control-btn reset-btn" id="resetBtn">
+                    <span class="btn-icon">🔄</span>
+                    <span class="btn-text">リセット</span>
+                </button>
+            </div>
+
+            <div class="session-info">
+                <div class="session-counter">
+                    <span class="counter-label">今日の完了:</span>
+                    <span class="counter-value" id="sessionCount">0</span>
+                </div>
+                <div class="current-mode">
+                    <span class="mode-label">現在のモード:</span>
+                    <span class="mode-value" id="currentMode">作業時間</span>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="settings">
+                <button class="settings-btn" id="settingsBtn">⚙️ 設定</button>
+                <p class="shortcut-hint">スペースキーで開始・一時停止、R でリセット</p>
+            </div>
+        </footer>
+
+        <!-- 設定モーダル -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>設定</h2>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-group">
+                        <label for="workDuration">作業時間 (分):</label>
+                        <input type="number" id="workDuration" min="1" max="60" value="25">
+                    </div>
+                    <div class="setting-group">
+                        <label for="shortBreakDuration">短い休憩 (分):</label>
+                        <input type="number" id="shortBreakDuration" min="1" max="30" value="5">
+                    </div>
+                    <div class="setting-group">
+                        <label for="longBreakDuration">長い休憩 (分):</label>
+                        <input type="number" id="longBreakDuration" min="1" max="60" value="15">
+                    </div>
+                    <div class="setting-group">
+                        <label for="autoStart">自動開始:</label>
+                        <input type="checkbox" id="autoStart">
+                    </div>
+                    <div class="setting-group">
+                        <label for="soundEnabled">音声通知:</label>
+                        <input type="checkbox" id="soundEnabled" checked>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="save-btn" id="saveSettings">保存</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 通知 -->
+        <div class="notification" id="notification">
+            <span class="notification-text"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

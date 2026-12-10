@@ -349,6 +349,55 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
+      /* 主要5作品：1本目を横いっぱいに出して 1 + 2 + 2 で並べる */
+      .works-featured > .project-card:first-child {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        align-items: center;
+      }
+
+      /* 残りの作品はクリックで開く（details 要素なのでスクリプト不要） */
+      .more-works {
+        margin-top: 34px;
+      }
+
+      .more-works > summary {
+        cursor: pointer;
+        display: inline-block;
+        padding: 12px 22px;
+        border: 1px solid rgba(255, 250, 241, 0.4);
+        border-radius: 999px;
+        font-weight: 700;
+        list-style: none;
+      }
+
+      .more-works > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .more-works > summary::after {
+        content: " ＋";
+      }
+
+      .more-works[open] > summary::after {
+        content: " －";
+      }
+
+      .more-works > summary:hover,
+      .more-works > summary:focus-visible {
+        background: rgba(255, 250, 241, 0.12);
+      }
+
+      .works-more {
+        margin-top: 26px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .works-more .project-body {
+        padding: 18px;
+      }
+
       .project-card {
         background: rgba(30, 24, 18, 0.62);
         border: 1px solid rgba(255, 250, 241, 0.22);
@@ -610,8 +659,13 @@
           grid-template-columns: 1fr;
         }
 
-        .works-grid {
+        .works-grid,
+        .works-more {
           grid-template-columns: repeat(2, 1fr);
+        }
+
+        .works-featured > .project-card:first-child {
+          display: block;
         }
 
         .works-heading {
@@ -650,7 +704,8 @@
           width: 100%;
         }
 
-        .works-grid {
+        .works-grid,
+        .works-more {
           grid-template-columns: 1fr;
         }
 
@@ -713,7 +768,7 @@
             </div>
             <p>企画、情報設計、実装までをAI（Claude・Codex）と組んで1人で形にした、実際に操作できるWebページとアプリ。</p>
           </div>
-          <div class="works-grid">
+          <div class="works-grid works-featured">
             <article class="project-card">
               <a class="project-media" href="./projects/cafe-lp/" target="_blank" rel="noreferrer" aria-label="琥珀 KOHAKU COFFEEのLPを開く">
                 <picture>
@@ -725,12 +780,56 @@
               <div class="project-body"><div class="project-meta"><span>Landing Page / Cafe</span><span>2026</span></div><h3>琥珀 KOHAKU COFFEE</h3><p class="project-description">売れるLPの型に沿って組み立てた、架空のスペシャルティコーヒー店のランディングページ。</p><div class="project-tags"><span>Copywriting</span><span>SVG Art</span><span>Responsive</span></div><a class="project-link" href="./projects/cafe-lp/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
             </article>
             <article class="project-card">
+              <a class="project-media" href="./projects/money-anime/" target="_blank" rel="noreferrer" aria-label="AIアニメ制作ケーススタディを開く">
+                <picture>
+                  <source srcset="./assets/portfolio/money-anime.webp" type="image/webp" />
+                  <img src="./assets/portfolio/money-anime.jpg" alt="100円玉が日本の山里から冒険へ出発するAIアニメのキービジュアル" loading="lazy" decoding="async" width="1280" height="800" />
+                </picture>
+                <span class="project-number">02</span><span class="project-status">Case Study</span>
+              </a>
+              <div class="project-body"><div class="project-meta"><span>AI Anime / Production</span><span>2026</span></div><h3>100円が冒険に出た!?</h3><p class="project-description">投資の仕組みを子どもに伝える60秒縦型AIアニメの企画・演出・生成設計。</p><div class="project-tags"><span>Script</span><span>Prompt Design</span><span>Storyboarding</span></div><a class="project-link" href="./projects/money-anime/" target="_blank" rel="noreferrer">ケースを見る <span>↗</span></a></div>
+            </article>
+              <article class="project-card">
+              <a class="project-media" href="./projects/sleep-diary/" target="_blank" rel="noreferrer" aria-label="ねむり日誌を開く">
+                <picture>
+                  <source srcset="./assets/portfolio/sleep-diary.webp" type="image/webp" />
+                  <img src="./assets/portfolio/sleep-diary.jpg" alt="ねむり日誌の振り返り画面。睡眠効率などの数字と、夜ごとの眠りの帯グラフ" loading="lazy" decoding="async" width="1280" height="800" />
+                </picture>
+                <span class="project-number">03</span><span class="project-status">Live Demo</span>
+              </a>
+              <div class="project-body"><div class="project-meta"><span>App / Sleep</span><span>2026</span></div><h3>ねむり日誌</h3><p class="project-description">不眠の認知行動療法（CBT-I）で使う睡眠日誌を2週間つけ、睡眠効率と「眠る時間の目安」を出すセルフケアPWA。研究論文の手順をそのまま道具に。記録は端末の中だけに保存。</p><div class="project-tags"><span>Evidence-based</span><span>IndexedDB</span><span>PWA</span></div><a class="project-link" href="./projects/sleep-diary/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
+            </article>
+            <article class="project-card">
+              <a class="project-media" href="./projects/security-quest/" target="_blank" rel="noreferrer" aria-label="セキュリティ・クエストを開く">
+                <picture>
+                  <source srcset="./assets/portfolio/security-quest.webp" type="image/webp" />
+                  <img src="./assets/portfolio/security-quest.jpg" alt="セキュリティ・クエストの章マップと進行状況の画面" loading="lazy" decoding="async" width="1280" height="800" />
+                </picture>
+                <span class="project-number">04</span><span class="project-status">Live Demo</span>
+              </a>
+              <div class="project-body"><div class="project-meta"><span>Game / Learning</span><span>2026</span></div><h3>セキュリティ・クエスト</h3><p class="project-description">暗号からクラウド、AI、インシデント対応、法令まで。18章のボス戦で情報セキュリティを体系的に学ぶ学習RPG。</p><div class="project-tags"><span>Game Design</span><span>Quiz</span><span>Security</span></div><a class="project-link" href="./projects/security-quest/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
+            </article>
+            <article class="project-card">
+              <a class="project-media" href="./projects/country-quiz/" target="_blank" rel="noreferrer" aria-label="世界の国クイズを開く">
+                <picture>
+                  <source srcset="./assets/portfolio/world-country-quiz-cover.webp" type="image/webp" />
+                  <img src="./assets/portfolio/world-country-quiz-cover.jpg" alt="地球と国旗を描いた世界の国クイズの表紙" loading="lazy" decoding="async" width="1280" height="800" />
+                </picture>
+                <span class="project-number">05</span><span class="project-status">Live Demo</span>
+              </a>
+              <div class="project-body"><div class="project-meta"><span>Game / Learning</span><span>2026</span></div><h3>世界の国クイズ</h3><p class="project-description">地図で国を探索し、国旗クイズで知識を確かめるインタラクティブ学習ゲーム。</p><div class="project-tags"><span>Quiz</span><span>SVG Map</span><span>Interactive</span></div><a class="project-link" href="./projects/country-quiz/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
+            </article>
+          </div>
+          <details class="more-works">
+            <summary>その他の作品（13本）</summary>
+            <div class="works-grid works-more">
+            <article class="project-card">
               <a class="project-media" href="./projects/reading-shelf/" target="_blank" rel="noreferrer" aria-label="Reading Shelfを開く">
                 <picture>
                   <source srcset="./assets/portfolio/reading-shelf.webp" type="image/webp" />
                   <img src="./assets/portfolio/reading-shelf.jpg" alt="Reading Shelfの読書棚画面" loading="lazy" decoding="async" width="1280" height="800" />
                 </picture>
-                <span class="project-number">02</span><span class="project-status">Live Demo</span>
+                <span class="project-number">06</span><span class="project-status">Live Demo</span>
               </a>
               <div class="project-body"><div class="project-meta"><span>App / Reading</span><span>2026</span></div><h3>Reading Shelf</h3><p class="project-description">読んだ本、読む前の期待、進捗を一つの本棚に整理する読書記録PWA。</p><div class="project-tags"><span>PWA</span><span>Local Storage</span><span>Responsive</span></div><a class="project-link" href="./projects/reading-shelf/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
             </article>
@@ -740,7 +839,7 @@
                   <source srcset="./assets/portfolio/wabisabi.webp" type="image/webp" />
                   <img src="./assets/portfolio/wabisabi.jpg" alt="三分録の録音画面" loading="lazy" decoding="async" width="1280" height="800" />
                 </picture>
-                <span class="project-number">03</span><span class="project-status">Live Demo</span>
+                <span class="project-number">07</span><span class="project-status">Live Demo</span>
               </a>
               <div class="project-body"><div class="project-meta"><span>App / Voice</span><span>2026</span></div><h3>三分録</h3><p class="project-description">毎日3分の録音を習慣化し、記録からX・Substack向けの発信案までつなぐ。</p><div class="project-tags"><span>Audio</span><span>Speech</span><span>PWA</span></div><a class="project-link" href="./projects/wabisabi/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
             </article>
@@ -750,7 +849,7 @@
                   <source srcset="./assets/portfolio/levellog.webp" type="image/webp" />
                   <img src="./assets/portfolio/levellog.jpg" alt="LevelLogのクエスト管理画面" loading="lazy" decoding="async" width="1280" height="800" />
                 </picture>
-                <span class="project-number">04</span><span class="project-status">Live Demo</span>
+                <span class="project-number">08</span><span class="project-status">Live Demo</span>
               </a>
               <div class="project-body"><div class="project-meta"><span>App / Productivity</span><span>2026</span></div><h3>LevelLog</h3><p class="project-description">行動をEXPに変換し、レベル、時間価値、週次レビューを可視化する習慣アプリ。</p><div class="project-tags"><span>Gamification</span><span>Local Storage</span><span>PWA</span></div><a class="project-link" href="./projects/levellog/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
             </article>
@@ -760,19 +859,9 @@
                   <source srcset="./assets/portfolio/one-day-one-quote.webp" type="image/webp" />
                   <img src="./assets/portfolio/one-day-one-quote.jpg" alt="1日1名言の日替わり画面" loading="lazy" decoding="async" width="1280" height="800" />
                 </picture>
-                <span class="project-number">05</span><span class="project-status">Live Demo</span>
+                <span class="project-number">09</span><span class="project-status">Live Demo</span>
               </a>
               <div class="project-body"><div class="project-meta"><span>App / Daily</span><span>2026</span></div><h3>1日1名言</h3><p class="project-description">日替わりの名言、今日の行動、振り返りを一画面で続けるモバイルPWA。</p><div class="project-tags"><span>Daily Content</span><span>Notifications</span><span>PWA</span></div><a class="project-link" href="./projects/quote/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
-            </article>
-            <article class="project-card">
-              <a class="project-media" href="./projects/country-quiz/" target="_blank" rel="noreferrer" aria-label="世界の国クイズを開く">
-                <picture>
-                  <source srcset="./assets/portfolio/world-country-quiz-cover.webp" type="image/webp" />
-                  <img src="./assets/portfolio/world-country-quiz-cover.jpg" alt="地球と国旗を描いた世界の国クイズの表紙" loading="lazy" decoding="async" width="1280" height="800" />
-                </picture>
-                <span class="project-number">06</span><span class="project-status">Live Demo</span>
-              </a>
-              <div class="project-body"><div class="project-meta"><span>Game / Learning</span><span>2026</span></div><h3>世界の国クイズ</h3><p class="project-description">地図で国を探索し、国旗クイズで知識を確かめるインタラクティブ学習ゲーム。</p><div class="project-tags"><span>Quiz</span><span>SVG Map</span><span>Interactive</span></div><a class="project-link" href="./projects/country-quiz/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
             </article>
             <article class="project-card">
               <a class="project-media" href="./projects/cat-quiz/" target="_blank" rel="noreferrer" aria-label="世界ねこ図鑑クイズを開く">
@@ -780,7 +869,7 @@
                   <source srcset="./assets/portfolio/cat-quiz.webp" type="image/webp" />
                   <img src="./assets/portfolio/cat-quiz.jpg" alt="世界ねこ図鑑クイズのトップ画面" loading="lazy" decoding="async" width="1280" height="800" />
                 </picture>
-                <span class="project-number">07</span><span class="project-status">Live Demo</span>
+                <span class="project-number">10</span><span class="project-status">Live Demo</span>
               </a>
               <div class="project-body"><div class="project-meta"><span>Game / Encyclopedia</span><span>2026</span></div><h3>世界ねこ図鑑クイズ</h3><p class="project-description">36種の猫を写真、生態、地域から学べる図鑑と確認クイズの学習体験。</p><div class="project-tags"><span>Data UI</span><span>Quiz</span><span>Responsive</span></div><a class="project-link" href="./projects/cat-quiz/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
             </article>
@@ -790,29 +879,9 @@
                   <source srcset="./assets/portfolio/business-contracts.webp" type="image/webp" />
                   <img src="./assets/portfolio/business-contracts.jpg" alt="ビジネス契約ラーニングの契約一覧画面" loading="lazy" decoding="async" width="1280" height="800" />
                 </picture>
-                <span class="project-number">08</span><span class="project-status">Live Demo</span>
+                <span class="project-number">11</span><span class="project-status">Live Demo</span>
               </a>
               <div class="project-body"><div class="project-meta"><span>App / Learning</span><span>2026</span></div><h3>ビジネス契約ラーニング</h3><p class="project-description">起業、転職、副業で出会う8種類の契約を学び、16問で確認できる学習アプリ。</p><div class="project-tags"><span>Research</span><span>Quiz</span><span>Information Design</span></div><a class="project-link" href="./projects/contracts/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
-            </article>
-            <article class="project-card">
-              <a class="project-media" href="./projects/money-anime/" target="_blank" rel="noreferrer" aria-label="AIアニメ制作ケーススタディを開く">
-                <picture>
-                  <source srcset="./assets/portfolio/money-anime.webp" type="image/webp" />
-                  <img src="./assets/portfolio/money-anime.jpg" alt="100円玉が日本の山里から冒険へ出発するAIアニメのキービジュアル" loading="lazy" decoding="async" width="1280" height="800" />
-                </picture>
-                <span class="project-number">09</span><span class="project-status">Case Study</span>
-              </a>
-              <div class="project-body"><div class="project-meta"><span>AI Anime / Production</span><span>2026</span></div><h3>100円が冒険に出た!?</h3><p class="project-description">投資の仕組みを子どもに伝える60秒縦型AIアニメの企画・演出・生成設計。</p><div class="project-tags"><span>Script</span><span>Prompt Design</span><span>Storyboarding</span></div><a class="project-link" href="./projects/money-anime/" target="_blank" rel="noreferrer">ケースを見る <span>↗</span></a></div>
-            </article>
-            <article class="project-card">
-              <a class="project-media" href="./projects/security-quest/" target="_blank" rel="noreferrer" aria-label="セキュリティ・クエストを開く">
-                <picture>
-                  <source srcset="./assets/portfolio/security-quest.webp" type="image/webp" />
-                  <img src="./assets/portfolio/security-quest.jpg" alt="セキュリティ・クエストの章マップと進行状況の画面" loading="lazy" decoding="async" width="1280" height="800" />
-                </picture>
-                <span class="project-number">10</span><span class="project-status">Live Demo</span>
-              </a>
-              <div class="project-body"><div class="project-meta"><span>Game / Learning</span><span>2026</span></div><h3>セキュリティ・クエスト</h3><p class="project-description">暗号からクラウド、AI、インシデント対応、法令まで。18章のボス戦で情報セキュリティを体系的に学ぶ学習RPG。</p><div class="project-tags"><span>Game Design</span><span>Quiz</span><span>Security</span></div><a class="project-link" href="./projects/security-quest/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
             </article>
             <article class="project-card">
               <a class="project-media" href="./projects/family-cards/" target="_blank" rel="noreferrer" aria-label="年末ファミリートランプを開く">
@@ -820,7 +889,7 @@
                   <source srcset="./assets/portfolio/family-cards.webp" type="image/webp" />
                   <img src="./assets/portfolio/family-cards.jpg" alt="年末ファミリートランプの10種類のゲーム選択画面" loading="lazy" decoding="async" width="1280" height="800" />
                 </picture>
-                <span class="project-number">11</span><span class="project-status">Live Demo</span>
+                <span class="project-number">12</span><span class="project-status">Live Demo</span>
               </a>
               <div class="project-body"><div class="project-meta"><span>Game / Family</span><span>2026</span></div><h3>年末ファミリートランプ</h3><p class="project-description">ババ抜き、大富豪、ポーカーなど10種類を、1台の端末で家族と、またはCPU相手に遊べるトランプゲーム集。</p><div class="project-tags"><span>Card Games</span><span>CPU Opponents</span><span>Pass &amp; Play</span></div><a class="project-link" href="./projects/family-cards/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
             </article>
@@ -830,7 +899,7 @@
                   <source srcset="./assets/portfolio/glow-log.webp" type="image/webp" />
                   <img src="./assets/portfolio/glow-log.jpg" alt="Glow Logの体重推移グラフと週の数字の画面" loading="lazy" decoding="async" width="1280" height="800" />
                 </picture>
-                <span class="project-number">12</span><span class="project-status">Live Demo</span>
+                <span class="project-number">13</span><span class="project-status">Live Demo</span>
               </a>
               <div class="project-body"><div class="project-meta"><span>App / Health</span><span>2026</span></div><h3>Glow Log</h3><p class="project-description">体重・写真・肌・睡眠を毎日記録し、トレンド体重と改善点を自動で示す自分磨きPWA。写真は端末の中だけに保存。</p><div class="project-tags"><span>IndexedDB</span><span>Camera</span><span>PWA</span></div><a class="project-link" href="./projects/glow-log/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
             </article>
@@ -840,7 +909,7 @@
                   <source srcset="./assets/portfolio/maru-log.webp" type="image/webp" />
                   <img src="./assets/portfolio/maru-log.jpg" alt="Maru Logの月の表。項目ごとに毎日の○△×が並ぶ画面" loading="lazy" decoding="async" width="1280" height="800" />
                 </picture>
-                <span class="project-number">13</span><span class="project-status">Live Demo</span>
+                <span class="project-number">14</span><span class="project-status">Live Demo</span>
               </a>
               <div class="project-body"><div class="project-meta"><span>App / Habit</span><span>2026</span></div><h3>Maru Log</h3><p class="project-description">仕事・副業・趣味・学びの大事な習慣を、毎日○△×で付ける記録帳PWA。手書き日記の転記は月の表からまとめて。記録は端末の中だけに保存。</p><div class="project-tags"><span>IndexedDB</span><span>Habit Tracker</span><span>PWA</span></div><a class="project-link" href="./projects/maru-log/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
             </article>
@@ -850,7 +919,7 @@
                   <source srcset="./assets/portfolio/psychology-quest.webp" type="image/webp" />
                   <img src="./assets/portfolio/psychology-quest.jpg" alt="心理学クエストの章マップと進行状況の画面" loading="lazy" decoding="async" width="1280" height="800" />
                 </picture>
-                <span class="project-number">14</span><span class="project-status">Live Demo</span>
+                <span class="project-number">15</span><span class="project-status">Live Demo</span>
               </a>
               <div class="project-body"><div class="project-meta"><span>Game / Learning</span><span>2026</span></div><h3>心理学クエスト</h3><p class="project-description">研究法と脳から、記憶・発達・社会・臨床まで。RPG風のストーリーとレベル・ステータスで成長を確かめながら、18章のボス戦で心理学を体系的に学ぶ学習RPG。</p><div class="project-tags"><span>Game Design</span><span>Quiz</span><span>Psychology</span></div><a class="project-link" href="./projects/psychology-quest/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
             </article>
@@ -860,7 +929,7 @@
                   <source srcset="./assets/portfolio/stats-quest.webp" type="image/webp" />
                   <img src="./assets/portfolio/stats-quest.jpg" alt="統計クエストの章マップと進行状況の画面" loading="lazy" decoding="async" width="1280" height="800" />
                 </picture>
-                <span class="project-number">15</span><span class="project-status">Live Demo</span>
+                <span class="project-number">16</span><span class="project-status">Live Demo</span>
               </a>
               <div class="project-body"><div class="project-meta"><span>Game / Learning</span><span>2026</span></div><h3>統計クエスト</h3><p class="project-description">記述統計から確率、推定・検定、回帰、因果推論まで。18章のボス戦で、データから言えることを判断する力を身につける学習RPG。</p><div class="project-tags"><span>Game Design</span><span>Quiz</span><span>Statistics</span></div><a class="project-link" href="./projects/stats-quest/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
             </article>
@@ -870,20 +939,10 @@
                   <source srcset="./assets/portfolio/pomodoro-timer.webp" type="image/webp" />
                   <img src="./assets/portfolio/pomodoro-timer.jpg" alt="ポモドーロタイマーの25分カウントダウン画面" loading="lazy" decoding="async" width="1280" height="800" />
                 </picture>
-                <span class="project-number">16</span><span class="project-status">Live Demo</span>
+                <span class="project-number">17</span><span class="project-status">Live Demo</span>
               </a>
               <div class="project-body"><div class="project-meta"><span>App / Productivity</span><span>2025</span></div><h3>ポモドーロタイマー</h3><p class="project-description">25分集中と5分休憩を繰り返す集中タイマー。裏のタブでも時間がずれず、今日の完了回数を記録する。</p><div class="project-tags"><span>Timer</span><span>Web Audio</span><span>Local Storage</span></div><a class="project-link" href="./projects/pomodoro-timer/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
               </article>
-              <article class="project-card">
-              <a class="project-media" href="./projects/sleep-diary/" target="_blank" rel="noreferrer" aria-label="ねむり日誌を開く">
-                <picture>
-                  <source srcset="./assets/portfolio/sleep-diary.webp" type="image/webp" />
-                  <img src="./assets/portfolio/sleep-diary.jpg" alt="ねむり日誌の振り返り画面。睡眠効率などの数字と、夜ごとの眠りの帯グラフ" loading="lazy" decoding="async" width="1280" height="800" />
-                </picture>
-                <span class="project-number">17</span><span class="project-status">Live Demo</span>
-              </a>
-              <div class="project-body"><div class="project-meta"><span>App / Sleep</span><span>2026</span></div><h3>ねむり日誌</h3><p class="project-description">不眠の認知行動療法（CBT-I）で使う睡眠日誌を2週間つけ、睡眠効率と「眠る時間の目安」を出すセルフケアPWA。研究論文の手順をそのまま道具に。記録は端末の中だけに保存。</p><div class="project-tags"><span>Evidence-based</span><span>IndexedDB</span><span>PWA</span></div><a class="project-link" href="./projects/sleep-diary/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
-            </article>
               <article class="project-card">
                 <a class="project-media" href="./projects/todo/" target="_blank" rel="noreferrer" aria-label="ToDoを開く">
                   <picture>
@@ -894,7 +953,8 @@
                 </a>
                 <div class="project-body"><div class="project-meta"><span>App / Productivity</span><span>2026</span></div><h3>ToDo</h3><p class="project-description">期限・重要マーク・期限順の並べ替え・完了履歴・カレンダー表示つきのToDoリスト。データは端末の中だけに保存し、JSONで書き出し・読み込みできる。</p><div class="project-tags"><span>PWA</span><span>Local Storage</span><span>JSON Backup</span></div><a class="project-link" href="./projects/todo/" target="_blank" rel="noreferrer">作品を開く <span>↗</span></a></div>
               </article>
-          </div>
+            </div>
+          </details>
         </div>
       </section>
 

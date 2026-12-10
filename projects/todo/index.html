@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Everything the page needs ships with it; block any request to another site. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>ToDo</title>
+    <meta name="description" content="期限・重要マーク・期限順の並べ替え・完了履歴・カレンダー表示つきのToDoリスト。データは端末の中だけに保存し、JSONで書き出し・読み込みできる。">
+    <link rel="canonical" href="https://dxiongda441-maker.github.io/portforio/projects/todo/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:site_name" content="オルタ Portfolio">
+    <meta property="og:title" content="ToDo">
+    <meta property="og:description" content="期限・重要マーク・期限順の並べ替え・完了履歴・カレンダー表示つきのToDoリスト。データは端末の中だけに保存し、JSONで書き出し・読み込みできる。">
+    <meta property="og:url" content="https://dxiongda441-maker.github.io/portforio/projects/todo/">
+    <meta property="og:image" content="https://dxiongda441-maker.github.io/portforio/assets/portfolio/todo.jpg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="800">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ToDo">
+    <meta name="twitter:description" content="期限・重要マーク・期限順の並べ替え・完了履歴・カレンダー表示つきのToDoリスト。データは端末の中だけに保存し、JSONで書き出し・読み込みできる。">
+    <meta name="twitter:image" content="https://dxiongda441-maker.github.io/portforio/assets/portfolio/todo.jpg">
+    <meta name="theme-color" content="#1e40af">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ToDo">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="portfolio-back" href="../../"><span aria-hidden="true">←</span> オルタのポートフォリオへ戻る</a>
+    <main class="app">
+        <h1>ToDo</h1>
+        <form id="todo-form" class="todo-form" autocomplete="off">
+            <label class="visually-hidden" for="task-input">タスク</label>
+            <input id="task-input" name="task" type="text" placeholder="新しいタスクを入力" required>
+            <button type="submit">追加</button>
+            <div class="form-options">
+                <label class="due-field">
+                    <span>期限</span>
+                    <input id="due-input" name="due" type="date">
+                </label>
+                <label class="important-field">
+                    <input id="important-input" name="important" type="checkbox">
+                    <span>★ 重要</span>
+                </label>
+            </div>
+        </form>
+
+        <section class="controls" aria-label="タスクの操作">
+            <div class="filters" role="group" aria-label="絞り込み">
+                <button type="button" class="filter-button active" data-filter="all">すべて</button>
+                <button type="button" class="filter-button" data-filter="active">未完了</button>
+                <button type="button" class="filter-button" data-filter="completed">完了</button>
+            </div>
+            <button type="button" id="clear-completed" class="clear-button">完了済みを削除</button>
+        </section>
+
+        <section aria-label="タスク一覧" class="task-section">
+            <ul id="task-list" class="task-list" aria-live="polite"></ul>
+            <p id="empty-state" class="empty-state" hidden>タスクはまだありません。上の入力欄から追加しましょう。</p>
+        </section>
+
+        <footer class="summary" aria-live="polite">
+            <span id="task-count">タスク 0件</span>
+            <span id="completed-count">完了 0件</span>
+            <span id="overdue-count" class="overdue-count" hidden></span>
+        </footer>
+
+        <section class="backup-section" aria-label="バックアップ">
+            <div class="backup-actions">
+                <button type="button" id="export-button" class="backup-button">バックアップを書き出す</button>
+                <button type="button" id="import-button" class="backup-button">バックアップから復元</button>
+                <input type="file" id="import-input" accept="application/json,.json" hidden>
+            </div>
+            <p id="backup-status" class="backup-status" aria-live="polite"></p>
+        </section>
+
+        <section class="history-section" aria-label="履歴">
+            <header class="history-header">
+                <h2>履歴</h2>
+                <div class="month-nav">
+                    <button type="button" id="prev-month" class="month-button" aria-label="前の月を表示">‹ 前月</button>
+                    <span id="month-label" class="month-label"></span>
+                    <button type="button" id="next-month" class="month-button" aria-label="次の月を表示">翌月 ›</button>
+                </div>
+            </header>
+            <div class="calendar-wrapper">
+                <div class="calendar-grid" id="calendar-grid" role="grid" aria-labelledby="month-label"></div>
+            </div>
+            <div class="history-list">
+                <h3 id="history-date-label" class="history-date-label"></h3>
+                <ul id="history-items" class="history-items"></ul>
+                <p id="history-empty" class="history-empty" hidden>この日の記録はありません。</p>
+            </div>
+        </section>
+    </main>
+
+    <template id="task-template">
+        <li class="task-item">
+            <label class="task-main">
+                <input type="checkbox" class="task-toggle">
+                <span class="task-body">
+                    <span class="task-text"></span>
+                    <span class="task-info">
+                        <span class="task-due" hidden></span>
+                        <time class="task-meta" datetime=""></time>
+                    </span>
+                </span>
+            </label>
+            <div class="task-actions">
+                <button type="button" class="important-button" title="重要マークを切り替え" aria-pressed="false">☆</button>
+                <button type="button" class="edit-button" title="タスクを編集">編集</button>
+                <button type="button" class="delete-button" title="タスクを削除">削除</button>
+            </div>
+        </li>
+    </template>
+
+    <template id="task-edit-template">
+        <li class="task-item task-item--editing">
+            <form class="task-edit-form">
+                <input type="text" class="edit-text" aria-label="タスク名" required>
+                <div class="task-edit-row">
+                    <label class="due-field">
+                        <span>期限</span>
+                        <input type="date" class="edit-due">
+                    </label>
+                    <div class="task-edit-buttons">
+                        <button type="submit" class="save-button">保存</button>
+                        <button type="button" class="cancel-button">キャンセル</button>
+                    </div>
+                </div>
+            </form>
+        </li>
+    </template>
+
+    <script src="app.js" defer></script>
+</body>
+</html>

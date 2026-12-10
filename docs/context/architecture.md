@@ -118,6 +118,8 @@ git show 76ace1e:main.js
 | `psychology-quest` | 心理学クエスト | 静的 | — |
 | `stats-quest` | 統計クエスト | 静的 | — |
 | `sleep-diary` | ねむり日誌（睡眠日誌） | PWA・IndexedDB・CSP で外部通信禁止 | `sleep-diary-` |
+| `pomodoro-timer` | ポモドーロタイマー | 静的・CSP | — |
+| `todo` | ToDo | 静的（manifest のみ、SW なし）・localStorage（`todo.` で始まるキー）・CSP で外部通信禁止 | — |
 
 - `country-quiz` が最大規模。`assets/flags/` に SVG 国旗 195 個、`data/countries.json` を同梱。
   データ仕様は `projects/country-quiz/DATA_FORMAT.md` に独立して記載。

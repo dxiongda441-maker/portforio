@@ -112,6 +112,28 @@
         text-decoration: none;
       }
 
+      .skip-link {
+        position: fixed;
+        inset: 12px auto auto 12px;
+        z-index: 100;
+        padding: 12px 18px;
+        border-radius: 8px;
+        background: var(--paper);
+        color: var(--ink);
+        font-weight: 700;
+        transform: translateY(calc(-100% - 24px));
+      }
+
+      .skip-link:focus {
+        transform: none;
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      main > section[id]:not(#home) {
+        scroll-margin-block-start: 88px;
+      }
+
       .site-header {
         align-items: center;
         color: #fffaf1;
@@ -713,12 +735,30 @@
           padding: 20px;
         }
       }
+      @media (max-width: 640px) {
+        main > section[id]:not(#home) {
+          scroll-margin-block-start: 140px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .hero-media,
+        .season-section::before,
+        .contact {
+          animation: none;
+        }
+      }
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">本文へスキップ</a>
     <header class="site-header">
       <a class="brand" href="#home">オルタ</a>
-      <nav>
+      <nav aria-label="メインナビゲーション">
         <a href="./service/">サービス</a>
         <a href="#works">作品</a>
         <a href="#skills">できること</a>
@@ -727,7 +767,7 @@
       </nav>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <section id="home" class="hero">
         <div class="hero-media"></div>
         <div class="hero-shade"></div>

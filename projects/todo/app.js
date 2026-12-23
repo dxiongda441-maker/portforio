@@ -414,8 +414,14 @@
 
     // knownIds spans live tasks and the archive so one task never ends up in both.
     function mergeById(current, incoming, knownIds) {
-        const added = incoming.filter(item => !knownIds.has(item.id));
-        added.forEach(item => knownIds.add(item.id));
+        const added = [];
+        for (const item of incoming) {
+            if (knownIds.has(item.id)) {
+                continue;
+            }
+            knownIds.add(item.id);
+            added.push(item);
+        }
         return { merged: [...current, ...added], addedCount: added.length };
     }
 

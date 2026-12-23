@@ -27,6 +27,7 @@ projects/<slug>/            各作品の実体。それぞれ独立した静的�
 tools/fetch-backgrounds.sh  背景写真をローカルに取り込むスクリプト（未実行）
 tools/check-learning-game.js  学習ゲームの問題データ検査（`node tools/check-learning-game.js <slug>`・依存なし）
 tools/check.sh              ルールの機械チェック（読むだけ・書き換えない）
+tools/hook-stop-check.sh    上を Claude Code の終了直前に自動で走らせる（.claude/settings.json。0019）
 tools/screenshot.sh         ヘッドレス Chromium で撮影（出力はリポジトリ外）
 tools/set-site-url.sh       公開URLを一括で書き換える（移転時に1回。PWA の版数も上げる）
 .github/workflows/deploy.yml  Pages デプロイ

@@ -35,7 +35,8 @@
 
 ## 完了の条件 — 人に見せる前に自分で確かめる
 
-1. `bash tools/check.sh` が「すべて OK」（ルール 1・2・5 とリンク/sitemap の整合を機械判定）
+1. `bash tools/check.sh` が「すべて OK」（ルール 1・2・5 とリンク/sitemap の整合を機械判定）。
+   Claude Code では終了直前にも自動で走り、NG なら作業に戻される（`docs/decisions/0019`）
 2. 見た目の変更は `bash tools/screenshot.sh [ページ] [幅]` で撮り、**PNG を Read で開いて自分で見る**
    （既定 375px / 1280px。外部画像は作業環境から取れず欠けることがある）
 3. 作業ブランチに commit & push（確認不要。クラウド環境は push しないと消える）

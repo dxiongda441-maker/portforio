@@ -2,6 +2,8 @@
 // 表示する文章と数字はすべて架空の例。外部との通信も、端末への保存もしない。
 "use strict";
 
+const { $, el, sum, yen, readNumber, showMessage, copyText, BLANK } = Kit;
+
 const ROOMS_TOTAL = 8;
 const CHECKIN_LIMIT = "18:00";
 
@@ -136,69 +138,6 @@ const works = [
   { label: "日報と売上の集計", count: 30, before: 20, after: 5 },
 ];
 
-/* ---------- 共通 ---------- */
-
-const $ = (id) => document.getElementById(id);
-
-// 文字はすべて textContent で入れる（innerHTML は使わない）
-function el(tag, props = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [key, value] of Object.entries(props)) {
-    if (key === "text") node.textContent = value;
-    else if (key === "onclick") node.addEventListener("click", value);
-    else if (value !== undefined && value !== false) node.setAttribute(key, value);
-  }
-  node.append(...children.filter(Boolean));
-  return node;
-}
-
-const yen = (n) => `${Math.round(n).toLocaleString("ja-JP")}円`;
-const people = (b) => b.adults + b.kids;
-const sum = (list, pick) => list.reduce((total, item) => total + pick(item), 0);
-
-function readNumber(input) {
-  const n = Number(input.value);
-  return Number.isFinite(n) && n > 0 ? n : 0;
-}
-
-function showMessage(node, text, ng = false) {
-  node.textContent = text;
-  node.classList.toggle("ng", ng);
-}
-
-// 文章の長さに合わせて欄を伸ばす。field-sizing に対応したブラウザでは CSS だけで済む
-function fitHeight(textarea) {
-  if (CSS.supports("field-sizing", "content") || !textarea.scrollHeight) return;
-  textarea.style.height = "auto";
-  textarea.style.height = `${textarea.scrollHeight + 2}px`;
-}
-
-async function copyText(text, msg) {
-  try {
-    await navigator.clipboard.writeText(text);
-    showMessage(msg, "コピーしました");
-  } catch {
-    showMessage(msg, "コピーできませんでした。文章を長押しして選んでください", true);
-  }
-}
-
-/* ---------- 画面の切り替え（URL の # で持つので「戻る」が効く） ---------- */
-
-const TABS = ["today", "reviews", "inquiries", "report", "effect"];
-
-function showTab() {
-  const wanted = location.hash.slice(1);
-  const current = TABS.includes(wanted) ? wanted : "today";
-  for (const tab of TABS) {
-    $(`panel-${tab}`).hidden = tab !== current;
-    const link = document.querySelector(`.tabs a[href="#${tab}"]`);
-    if (tab === current) link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
-  }
-  document.querySelectorAll("textarea").forEach(fitHeight);
-  window.scrollTo(0, 0);
-}
-
 /* ---------- 今日 ---------- */
 
 const VIEWS = {
@@ -226,57 +165,55 @@ const VIEWS = {
   },
 };
 let currentView = "all";
+const people = (b) => b.adults + b.kids;
 
 function mealText(b) {
   if (b.dinner && b.breakfast) return "夕食・朝食";
   return b.dinner ? "夕食のみ" : "朝食のみ";
 }
 
-function renderToday() {
+function setupToday() {
   const late = bookings.filter((b) => b.arrive > CHECKIN_LIMIT);
-  $("alerts").replaceChildren(...late.map((b) => el("div", { class: "alert" },
-    el("b", { text: "確認が必要です" }),
-    el("p", { text: `${b.room}の間・${b.name}は${b.arrive}に到着予定です。受付は${CHECKIN_LIMIT}までの決まりです。` }),
-    el("a", { class: "btn", href: "#inquiries", text: "返信の下書きを見る", onclick: () => inquiryDesk.select("q2") }),
-  )));
+  $("alerts").replaceChildren(...late.map((b) => Kit.alertBox({
+    text: `${b.room}の間・${b.name}は${b.arrive}に到着予定です。受付は${CHECKIN_LIMIT}までの決まりです。`,
+    action: { href: "#inquiries", text: "返信の下書きを見る", onclick: () => inquiryDesk.select("q2") },
+  })));
 
-  const counts = [
+  Kit.counts($("counts"), [
     ["お客様", sum(bookings, people), "名"],
     ["夕食", sum(bookings.filter((b) => b.dinner), people), "名"],
     ["朝食", sum(bookings.filter((b) => b.breakfast), people), "名"],
     ["送迎", sum(bookings.filter((b) => b.shuttle), people), "名"],
-  ];
-  $("counts").replaceChildren(...counts.map(([label, n, unit]) =>
-    el("div", {}, el("dt", { text: label }), el("dd", {}, String(n), el("small", { text: unit })))));
+  ]);
 
-  $("view-seg").replaceChildren(...Object.entries(VIEWS).map(([key, view]) => el("button", {
-    type: "button", text: view.label, "aria-pressed": String(key === currentView), "data-view": key,
-    onclick: () => {
-      currentView = key;
-      renderToday();
-      document.querySelector(`[data-view="${key}"]`).focus();
-    },
-  })));
+  $("view-seg").replaceChildren(Kit.segment({
+    label: "申し送りの種類",
+    options: Object.entries(VIEWS).map(([key, view]) => [key, view.label]),
+    value: currentView,
+    onChange: (key) => { currentView = key; renderGuests(); },
+  }));
+  $("print").addEventListener("click", () =>
+    Kit.printNode(`1月20日（水）の申し送り：${VIEWS[currentView].label}`, $("counts"), $("guest-list")));
+  renderGuests();
+}
 
+function renderGuests() {
   const view = VIEWS[currentView];
   $("guest-list").replaceChildren(...view.rows()
     .slice()
     .sort((a, b) => a.arrive.localeCompare(b.arrive))
     .map((b) => el("li", {},
-      el("span", { class: "fuda", text: b.room }),
+      el("span", { class: "mark fuda", text: b.room }),
       el("p", { class: "who" }, b.name, el("span", {
         text: `${people(b)}名${b.kids ? `（子ども${b.kids}名）` : ""}・${b.arrive}着`,
       })),
       el("ul", {},
-        ...(view.hideMust ? [] : b.must).map((text) => el("li", { class: "must", text })),
-        ...view.lines(b).filter(Boolean).map((text) => el("li", { text }))),
+        (view.hideMust ? [] : b.must).map((text) => el("li", { class: "must", text })),
+        view.lines(b).filter(Boolean).map((text) => el("li", { text }))),
     )));
 }
 
 /* ---------- 口コミ・問い合わせ（同じ作りの返信机） ---------- */
-
-// 宿の方が埋めるところ。全角・半角どちらの角かっこも見る
-const BLANK = /［[^］]*］|\[[^\]]*\]/;
 
 function createDesk({ items, picker, detail, bodyTitle }) {
   let selected = items[0].id;
@@ -300,24 +237,23 @@ function createDesk({ items, picker, detail, bodyTitle }) {
 
     const item = items.find((entry) => entry.id === selected);
     const key = `${item.id}:${tone}`;
-    const msg = el("p", { class: "msg", role: "status" });
-    const textarea = el("textarea", { lang: item.lang, "aria-label": "返信の下書き" });
-    textarea.value = edited.get(key) ?? item.drafts[tone];
-    textarea.addEventListener("input", () => {
-      edited.set(key, textarea.value);
-      showMessage(msg, "");
-      fitHeight(textarea);
+    const draft = Kit.draftBox({
+      value: edited.get(key) ?? item.drafts[tone],
+      lang: item.lang,
+      label: "返信の下書き",
+      button: "返信文をコピー",
+      onInput: (text) => edited.set(key, text),
     });
-
-    const toneSeg = el("div", { class: "seg", role: "group", "aria-label": "返信の長さ" },
-      ...[["polite", "ていねい"], ["short", "短め"]].map(([value, label]) => el("button", {
-        type: "button", text: label, "aria-pressed": String(tone === value), "data-tone": value,
-        onclick: () => {
-          tone = value;
-          render();
-          detail.querySelector(`[data-tone="${value}"]`).focus();
-        },
-      })));
+    const toneSeg = Kit.segment({
+      label: "返信の長さ",
+      options: [["polite", "ていねい"], ["short", "短め"]],
+      value: tone,
+      onChange: (value) => {
+        tone = value;
+        render();
+        detail.querySelector(`[data-value="${value}"]`).focus();
+      },
+    });
 
     // 使わない欄（訳や宿の決まりが無い件）は undefined になるので除く
     detail.replaceChildren(...[
@@ -327,31 +263,17 @@ function createDesk({ items, picker, detail, bodyTitle }) {
         item.ja && el("p", { class: "ja" }, el("b", { text: "日本語訳" }), item.ja)),
       item.rules && el("div", { class: "box" },
         el("h3", { text: "返信に使った宿の決まり" }),
-        el("ul", { class: "rules" }, ...item.rules.map((rule) => el("li", { text: HOUSE_RULES[rule] })))),
+        el("ul", { class: "plain-list" }, ...item.rules.map((rule) => el("li", { text: HOUSE_RULES[rule] })))),
       el("div", { class: "box" },
         el("div", { class: "draft-head" }, el("h3", { text: "返信の下書き" }), toneSeg),
-        textarea,
+        draft.textarea,
         item.draftJa && el("p", { class: "ja" }, el("b", { text: "下書きの意味" }), item.draftJa),
         el("div", { class: "checks" },
           el("b", { text: "送る前に確かめること" }),
-          el("ul", {}, ...item.checks.map((text) => el("li", { text })))),
-        el("div", { class: "actions" },
-          el("button", {
-            class: "btn btn-main", type: "button", text: "返信文をコピー",
-            onclick: () => {
-              const blank = textarea.value.match(BLANK);
-              if (blank) {
-                showMessage(msg, "かっこの中がまだ残っています。書き入れるとコピーできます", true);
-                textarea.focus();
-                textarea.setSelectionRange(blank.index, blank.index + blank[0].length);
-                return;
-              }
-              copyText(textarea.value, msg);
-            },
-          }),
-          msg)),
+          el("ul", {}, item.checks.map((text) => el("li", { text })))),
+        draft.actions),
     ].filter(Boolean));
-    fitHeight(textarea);
+    Kit.fitHeight(draft.textarea);
   }
 
   function select(id) {
@@ -366,11 +288,8 @@ function createDesk({ items, picker, detail, bodyTitle }) {
 /* ---------- 日報 ---------- */
 
 function setupReport() {
-  $("report-fields").append(...reportFields.map((f) => el("div", { class: "field" },
-    el("label", { for: `rp-${f.key}`, text: f.label }),
-    el("div", { class: "with-unit" },
-      el("input", { type: "number", id: `rp-${f.key}`, inputmode: "numeric", min: "0", value: String(f.value) }),
-      el("span", { text: f.unit })))));
+  $("report-fields").append(...reportFields.map((f) =>
+    Kit.numberField({ id: `rp-${f.key}`, label: f.label, unit: f.unit, value: f.value })));
   $("report-fields").addEventListener("input", renderReport);
   $("report-copy").addEventListener("click", () => copyText($("report-text").textContent, $("report-msg")));
   renderReport();
@@ -386,13 +305,13 @@ function renderReport() {
   const perGuest = v.guests ? yen(lodging / v.guests) : "—";
   const directShare = lodging ? `${Math.round((v.direct / lodging) * 100)}%` : "—";
 
-  $("report-results").replaceChildren(...[
+  Kit.results($("report-results"), [
     ["売上の合計", yen(total)],
     [`客室の稼働率（全${ROOMS_TOTAL}室）`, occupancy],
     ["お一人あたりの宿泊売上", perGuest],
     ["自社サイト・電話の割合", directShare],
     ["予約サイトへ払う手数料", yen(fee)],
-  ].map(([label, value]) => el("div", {}, el("dt", { text: label }), el("dd", { text: value }))));
+  ]);
 
   $("report-error").textContent = tooMany ? `部屋の数が、全${ROOMS_TOTAL}室を超えています` : "";
   $("report-text").textContent = [
@@ -404,39 +323,11 @@ function renderReport() {
   showMessage($("report-msg"), "");
 }
 
-/* ---------- 減る時間 ---------- */
-
-function setupEffect() {
-  $("works").append(...works.map((work, i) => el("div", { class: "work" },
-    el("h3", { text: work.label }),
-    el("div", { class: "trio" },
-      ...[["count", "月の回数", "回"], ["before", "今の時間", "分"], ["after", "導入後", "分"]].map(([key, label, unit]) =>
-        el("div", {},
-          el("label", { for: `wk-${i}-${key}`, text: label }),
-          el("div", { class: "with-unit" },
-            el("input", { type: "number", id: `wk-${i}-${key}`, inputmode: "numeric", min: "0", value: String(work[key]) }),
-            el("span", { text: unit }))))))));
-  $("panel-effect").addEventListener("input", renderEffect);
-  renderEffect();
-}
-
-function renderEffect() {
-  const minutes = sum(works.map((_, i) => i), (i) => {
-    const [count, before, after] = ["count", "before", "after"].map((key) => readNumber($(`wk-${i}-${key}`)));
-    return count * Math.max(0, before - after);
-  });
-  const hours = minutes / 60;
-  $("effect-hours").textContent = `約${hours.toFixed(1)}時間`;
-  $("effect-yen").textContent = `時給${yen(readNumber($("wage")))}で計算すると、約${yen(Math.round((hours * readNumber($("wage"))) / 100) * 100)}分です。`;
-}
-
 /* ---------- 開始 ---------- */
 
 createDesk({ items: reviews, picker: $("review-picker"), detail: $("review-detail"), bodyTitle: "いただいた口コミ" });
 const inquiryDesk = createDesk({ items: inquiries, picker: $("inquiry-picker"), detail: $("inquiry-detail"), bodyTitle: "届いた問い合わせ" });
-renderToday();
+setupToday();
 setupReport();
-setupEffect();
-$("print").addEventListener("click", () => window.print());
-window.addEventListener("hashchange", showTab);
-showTab();
+Kit.setupEffect($("effect"), { works });
+Kit.setupTabs([["today", "今日"], ["reviews", "口コミ"], ["inquiries", "問い合わせ"], ["report", "日報"], ["effect", "減る時間"]]);

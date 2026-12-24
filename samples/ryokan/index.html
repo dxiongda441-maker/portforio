@@ -3,186 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>帳場ノート｜旅館の事務を減らす道具の制作サンプル</title>
   <meta name="description" content="小さな旅館向けに、申し送り・口コミ返信・外国語の問い合わせ・日報をまとめた道具の制作サンプルです。宿名・お客様・数字はすべて架空です。">
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../kit/kit.css">
   <style>
     :root {
-      --sumi: #1f282c;
-      --usuzumi: #566268;
-      --shoji: #f5f7f6;
-      --shiro: #ffffff;
-      --line: #d3dad9;
-      --ai: #1c4358;
-      --ai-usui: #e3ecf0;
-      --shu: #a53d26;
-      --shu-usui: #fbece7;
-      --matsu: #35674a;
-      --matsu-usui: #e6f0ea;
+      --omo: #1c4358;
+      --omo-usui: #e3ecf0;
+      --midashi: var(--mincho);
       --kifuda: #ead8b1;
       --kifuda-fuchi: #c9ae78;
       --kifuda-ji: #48341a;
-      --radius: 10px;
-      --gothic: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
-      --mincho: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif;
     }
 
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-
-    body {
-      margin: 0;
-      background: var(--shoji);
-      color: var(--sumi);
-      font: 16px/1.75 var(--gothic);
-      padding-bottom: calc(76px + env(safe-area-inset-bottom));
-    }
-
-    a { color: inherit; }
-    button, input, textarea { font: inherit; color: inherit; }
-    :focus-visible { outline: 3px solid #d99a2b; outline-offset: 2px; }
-
-    .sample-bar { background: var(--sumi); color: #eef2f2; font-size: 12px; line-height: 1.6; text-align: center; padding: 6px 16px; }
-    .sample-bar a { color: #f0cf8c; }
-
-    /* 見出し */
-    .masthead { background: var(--ai); color: #fff; }
-    .masthead-inner { max-width: 1080px; margin: 0 auto; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .masthead h1 { margin: 0; font: 600 21px/1.4 var(--mincho); letter-spacing: 0.08em; }
-    .masthead p { margin: 0; font-size: 13px; color: #cfdee5; text-align: right; line-height: 1.5; }
-
-    .layout { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
-
-    /* 切り替え */
-    .tabs { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; background: var(--shiro); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); }
-    .tabs a { display: grid; place-items: center; min-height: 60px; padding: 6px 2px; font-size: 13px; font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; color: var(--usuzumi); border-top: 3px solid transparent; }
-    .tabs a[aria-current] { color: var(--ai); border-top-color: var(--ai); background: var(--ai-usui); }
-
-    .panel { padding: 24px 0 40px; }
-    .panel > h2 { margin: 0; font: 600 24px/1.5 var(--mincho); }
-    .panel > .lead { margin: 4px 0 20px; color: var(--usuzumi); font-size: 15px; }
-
-    .box { background: var(--shiro); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 16px; }
-    .box + .box { margin-top: 16px; }
-    .box h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.5; }
-
-    .alert { background: var(--shu-usui); border: 1px solid #e6bdb1; border-radius: var(--radius); padding: 14px 16px; margin-bottom: 20px; }
-    .alert b { color: var(--shu); display: block; }
-    .alert p { margin: 2px 0 10px; }
-
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 20px; border-radius: 8px; border: 1.5px solid var(--ai); background: var(--shiro); color: var(--ai); font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; }
-    .btn-main { background: var(--ai); color: #fff; }
-
-    .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1.5px solid var(--ai); border-radius: 8px; overflow: hidden; background: var(--shiro); }
-    .seg button { min-height: 46px; border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--ai); font-size: 15px; font-weight: 600; cursor: pointer; }
-    .seg button:first-child { border-left: 0; }
-    .seg button[aria-pressed="true"] { background: var(--ai); color: #fff; }
-    .seg button:focus-visible { outline-offset: -4px; }
-
-    /* 今日 */
-    .counts { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 16px; background: var(--shiro); border: 1px solid var(--line); border-radius: var(--radius); }
-    .counts div { padding: 10px 4px; text-align: center; border-left: 1px solid var(--line); }
-    .counts div:first-child { border-left: 0; }
-    .counts dt { font-size: 13px; color: var(--usuzumi); }
-    .counts dd { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
-    .counts small { font-size: 12px; font-weight: 400; }
-
-    .cho { list-style: none; margin: 16px 0; padding: 0; background: var(--shiro); border: 1px solid var(--line); border-radius: var(--radius); }
-    .cho > li { display: grid; grid-template-columns: 44px 1fr; gap: 2px 14px; padding: 14px; border-top: 1px solid var(--line); }
-    .cho > li:first-child { border-top: 0; }
-    .cho ul { grid-column: 2; }
-    .fuda { grid-row: 1 / 3; position: relative; width: 44px; height: 62px; display: grid; place-items: center; padding-top: 8px; background: var(--kifuda); border: 1px solid var(--kifuda-fuchi); border-radius: 3px; color: var(--kifuda-ji); font: 700 22px/1 var(--mincho); }
+    /* 部屋の木札 */
+    .fuda { position: relative; width: 44px; height: 62px; display: grid; place-items: center; padding-top: 8px; background: var(--kifuda); border: 1px solid var(--kifuda-fuchi); border-radius: 3px; color: var(--kifuda-ji); font: 700 22px/1 var(--mincho); }
     .fuda::before { content: ""; position: absolute; top: 6px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--shiro); box-shadow: inset 0 0 0 1px var(--kifuda-fuchi); }
-    .cho .who { margin: 0; font-weight: 700; }
-    .cho .who span { font-weight: 400; color: var(--usuzumi); font-size: 14px; margin-left: 8px; }
-    .cho ul { margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.65; }
-    .cho .must { color: var(--shu); font-weight: 700; }
-
-    /* 返信 */
-    .picker { display: grid; gap: 8px; margin-bottom: 20px; }
-    .picker button { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; width: 100%; min-height: 60px; padding: 10px 14px; text-align: left; background: var(--shiro); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
-    .picker button[aria-pressed="true"] { border-color: var(--ai); box-shadow: inset 4px 0 0 var(--ai); background: var(--ai-usui); }
-    .picker b { font-size: 15px; line-height: 1.5; }
-    .picker span { font-size: 13px; color: var(--usuzumi); }
-    .picker .state { grid-row: 1 / 3; grid-column: 2; align-self: center; }
-    .state { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 4px; white-space: nowrap; }
-    .picker .state.wait, .state.wait { background: var(--shu-usui); color: var(--shu); }
-    .picker .state.ready, .state.ready { background: var(--matsu-usui); color: var(--matsu); }
-
-    blockquote { margin: 0; padding: 0; line-height: 1.85; }
-    .ja { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 15px; color: var(--usuzumi); }
-    .ja b { display: block; font-size: 13px; color: var(--sumi); }
-    .rules { margin: 0; padding-left: 1.3em; font-size: 15px; }
-
-    textarea { display: block; width: 100%; min-height: 160px; field-sizing: content; padding: 14px; border: 1px solid #9fb0b6; border-radius: 8px; background: #fcfdfd; line-height: 1.85; resize: vertical; }
-    .draft-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .draft-head h3 { margin: 0; }
-    .draft-head .seg { width: 210px; }
-    .checks { margin: 14px 0 0; padding: 12px 14px; background: var(--shoji); border-radius: 8px; font-size: 15px; }
-    .checks b { font-size: 14px; }
-    .checks ul { margin: 4px 0 0; padding-left: 1.3em; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
-    .msg { margin: 0; font-size: 14px; font-weight: 700; color: var(--matsu); }
-    .msg.ng { color: var(--shu); }
-
-    /* 日報・効果 */
-    .cols > * + * { margin-top: 16px; }
-    .fields { display: grid; gap: 14px; }
-    .field label { display: block; font-size: 15px; font-weight: 600; }
-    .with-unit { display: flex; align-items: center; gap: 8px; }
-    input[type="number"] { width: 100%; min-width: 0; min-height: 48px; padding: 8px 12px; border: 1px solid #9fb0b6; border-radius: 8px; background: #fcfdfd; font-size: 18px; text-align: right; font-variant-numeric: tabular-nums; }
-    .with-unit span { flex: none; min-width: 1.2em; font-size: 14px; color: var(--usuzumi); }
-    .results { margin: 0; }
-    .results div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
-    .results div:first-child { border-top: 0; }
-    .results dt { font-size: 15px; }
-    .results dd { margin: 0; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .report-text { margin: 0; padding: 14px; white-space: pre-wrap; background: var(--shoji); border-radius: 8px; font: inherit; font-size: 15px; }
-
-    .work { padding: 14px 0; border-top: 1px solid var(--line); }
-    .work:first-of-type { border-top: 0; padding-top: 0; }
-    .work h3 { margin: 0 0 6px; }
-    .work .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .work label { display: block; font-size: 13px; color: var(--usuzumi); }
-    .total { background: var(--ai); color: #fff; border-radius: var(--radius); padding: 18px 16px; margin-top: 16px; }
-    .total p { margin: 0; }
-    .total .big { font-size: 32px; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; }
-    .fine { margin: 14px 0 0; font-size: 14px; color: var(--usuzumi); }
-
-    footer { max-width: 1080px; margin: 0 auto; padding: 0 16px 32px; font-size: 14px; color: var(--usuzumi); }
-    footer p { margin: 0 0 8px; max-width: 46em; }
-
-    @media (min-width: 860px) {
-      body { padding-bottom: 0; }
-      .masthead h1 { font-size: 24px; }
-      .layout { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 40px; }
-      .tabs { position: sticky; top: 24px; align-self: start; margin-top: 28px; display: block; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; padding: 0; }
-      .tabs a { display: flex; place-items: initial; align-items: center; min-height: 52px; padding: 8px 16px; font-size: 15px; text-align: left; border-top: 1px solid var(--line); }
-      .tabs a:first-child { border-top: 0; }
-      .tabs a[aria-current] { border-top-color: var(--line); box-shadow: inset 4px 0 0 var(--ai); }
-      .panel { padding-top: 28px; }
-      .cho > li { grid-template-columns: 44px 230px 1fr; column-gap: 18px; align-items: center; }
-      .cho .fuda, .cho ul { grid-row: auto; grid-column: auto; }
-      .cho .who span { display: block; margin-left: 0; }
-      .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-      .cols > * + * { margin-top: 0; }
-      .box { padding: 20px 22px; }
-      .picker { grid-template-columns: repeat(3, 1fr); }
-      .picker button { grid-template-columns: 1fr; align-content: start; }
-      .picker .state { grid-row: auto; grid-column: auto; justify-self: start; margin-top: 4px; }
-      footer { padding-left: 232px; }
-    }
-
-    @media print {
-      body { background: #fff; padding: 0; font-size: 12pt; }
-      .sample-bar, .tabs, .alert, .seg, .actions, .lead, footer { display: none !important; }
-      .masthead { background: none; color: #000; }
-      .masthead p { color: #000; }
-      .layout { display: block; }
-      .cho > li { break-inside: avoid; }
-    }
   </style>
 </head>
 <body>
@@ -199,13 +38,7 @@
   </header>
 
   <div class="layout">
-    <nav class="tabs" aria-label="画面の切り替え">
-      <a href="#today">今日</a>
-      <a href="#reviews">口コミ</a>
-      <a href="#inquiries">問い合わせ</a>
-      <a href="#report">日報</a>
-      <a href="#effect">減る時間</a>
-    </nav>
+    <nav class="tabs" aria-label="画面の切り替え"></nav>
 
     <main>
       <noscript><p class="alert">この見本を動かすには、ブラウザの JavaScript を有効にしてください。</p></noscript>
@@ -213,24 +46,24 @@
       <section class="panel" id="panel-today" aria-labelledby="h-today">
         <h2 id="h-today">今夜のお客様</h2>
         <p class="lead">予約の一覧は1つだけ。厨房・客室・送迎の申し送りは、そこから自動で分かれます。</p>
-        <div id="alerts"></div>
+        <div class="alerts" id="alerts"></div>
         <dl class="counts" id="counts"></dl>
-        <div class="seg" id="view-seg" role="group" aria-label="申し送りの種類"></div>
-        <ul class="cho" id="guest-list"></ul>
+        <div id="view-seg"></div>
+        <ul class="rows" id="guest-list"></ul>
         <div class="actions"><button class="btn" type="button" id="print">この表を紙に出す</button></div>
       </section>
 
       <section class="panel" id="panel-reviews" aria-labelledby="h-reviews" hidden>
         <h2 id="h-reviews">口コミへの返信</h2>
         <p class="lead">下書きができた状態から始まります。読んで、直して、貼り付けるだけです。</p>
-        <div class="picker" id="review-picker" role="group" aria-label="口コミを選ぶ"></div>
+        <div class="picker across" id="review-picker" role="group" aria-label="口コミを選ぶ"></div>
         <div id="review-detail"></div>
       </section>
 
       <section class="panel" id="panel-inquiries" aria-labelledby="h-inquiries" hidden>
         <h2 id="h-inquiries">外国語の問い合わせ</h2>
         <p class="lead">先に決めておいた「宿の決まり」だけを使って下書きします。決まりに無いことは、勝手に約束しません。</p>
-        <div class="picker" id="inquiry-picker" role="group" aria-label="問い合わせを選ぶ"></div>
+        <div class="picker across" id="inquiry-picker" role="group" aria-label="問い合わせを選ぶ"></div>
         <div id="inquiry-detail"></div>
       </section>
 
@@ -263,19 +96,7 @@
       <section class="panel" id="panel-effect" aria-labelledby="h-effect" hidden>
         <h2 id="h-effect">減る時間の見積もり</h2>
         <p class="lead">入っているのは例の数字です。お宿の件数と時間に書き換えてください。</p>
-        <div class="box" id="works"></div>
-        <div class="total">
-          <p>1か月で減る時間</p>
-          <p class="big" id="effect-hours" aria-live="polite"></p>
-          <p id="effect-yen"></p>
-        </div>
-        <div class="box" style="margin-top:16px">
-          <div class="field">
-            <label for="wage">その作業をする人の時給</label>
-            <div class="with-unit"><input type="number" id="wage" inputmode="numeric" min="0" step="10" value="1300"><span>円</span></div>
-          </div>
-        </div>
-        <p class="fine">「導入後」の時間は目安です。実際の導入では、最初の2週間に本当の時間を計って比べます。</p>
+        <div id="effect"></div>
       </section>
     </main>
   </div>
@@ -286,6 +107,7 @@
     <p>Sample by オルタ</p>
   </footer>
 
+  <script src="../kit/kit.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

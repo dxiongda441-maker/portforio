@@ -24,4 +24,4 @@
 # 触って試す見本。`!` で上の /samples/* の CSP を外してから付け直す（外さないと両方が効き、スクリプトが止まる）
 /samples/ryokan/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

@@ -266,6 +266,6 @@ const Kit = (() => {
   return {
     $, el, sum, count, yen, toDay, addDays, dateText, readNumber, showMessage, copyText,
     setupTabs, segment, numberField, selectField, results, counts, alertBox, draftBox, BLANK,
-    fitHeight, printNode, setupEffect, setupManual,
+    fitHeight, richText, printNode, setupEffect, setupManual,
   };
 })();

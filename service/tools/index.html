@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>事務を減らす道具（買い切り） | オルタ — 工場・農園・工務店・旅館向け</title>
+    <meta
+      name="description"
+      content="日報・台帳・申し送りなど、毎月くり返す事務を1つ、会社専用の小さな道具にします。1業務150,000円（税込）の買い切りで、説明書と1年間のサポートつき。触って試せる見本を掲載しています。"
+    />
+    <link rel="canonical" href="https://dxiongda441-maker.github.io/portforio/service/tools/" />
+    <meta name="theme-color" content="#211812" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:site_name" content="オルタ" />
+    <meta property="og:title" content="事務を減らす道具（買い切り） | オルタ" />
+    <meta
+      property="og:description"
+      content="毎月くり返す事務を1つ、会社専用の小さな道具にします。説明書と1年間のサポートつき。触って試せる見本を掲載しています。"
+    />
+    <meta property="og:url" content="https://dxiongda441-maker.github.io/portforio/service/tools/" />
+    <meta property="og:image" content="https://dxiongda441-maker.github.io/portforio/assets/og-tools.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="事務を減らす道具（買い切り） | オルタ" />
+    <meta
+      name="twitter:description"
+      content="毎月くり返す事務を1つ、会社専用の小さな道具にします。説明書と1年間のサポートつき。触って試せる見本を掲載しています。"
+    />
+    <meta name="twitter:image" content="https://dxiongda441-maker.github.io/portforio/assets/og-tools.jpg" />
+    <style>
+      :root {
+        --ink: #211812;
+        --soft-ink: #5f4a3d;
+        --mute: #8a7864;
+        --paper: #fffaf1;
+        --paper-2: #f6eddf;
+        --card: #fffdf8;
+        --line: rgba(33, 24, 18, 0.14);
+        --moss: #506341;
+        --moss-soft: rgba(80, 99, 65, 0.12);
+        --persimmon: #c66b32;
+        --persimmon-deep: #a4541f;
+        --persimmon-soft: rgba(198, 107, 50, 0.12);
+        --gold: #d8aa4d;
+        --mincho: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif;
+        --gothic: "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, Meiryo, "Noto Sans JP", sans-serif;
+        --shadow: 0 1px 2px rgba(33, 24, 18, 0.05), 0 12px 32px rgba(33, 24, 18, 0.07);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--gothic);
+        font-size: 16px;
+        line-height: 1.85;
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--persimmon);
+        outline-offset: 3px;
+      }
+
+      .wrap {
+        margin: 0 auto;
+        max-width: 1080px;
+        padding: 0 24px;
+      }
+
+      /* ---------- header ---------- */
+
+      .site-header {
+        background: rgba(255, 250, 241, 0.92);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .site-header .wrap {
+        align-items: center;
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+        min-height: 60px;
+      }
+
+      .brand {
+        font-family: var(--mincho);
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+      }
+
+      .site-header nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        font-size: 14px;
+      }
+
+      .site-header nav a {
+        color: var(--soft-ink);
+        text-decoration: none;
+      }
+
+      .site-header nav a:hover {
+        color: var(--persimmon-deep);
+      }
+
+      .site-header nav .nav-cta {
+        color: var(--persimmon-deep);
+        font-weight: 700;
+      }
+
+      /* ---------- hero ---------- */
+
+      .hero {
+        background:
+          radial-gradient(circle at 85% 20%, rgba(216, 170, 77, 0.22), transparent 42%),
+          radial-gradient(circle at 10% 90%, rgba(80, 99, 65, 0.14), transparent 45%),
+          var(--paper-2);
+        border-bottom: 1px solid var(--line);
+        padding: clamp(56px, 10vw, 112px) 0 clamp(48px, 8vw, 88px);
+      }
+
+      .kicker,
+      .section-label {
+        color: var(--persimmon-deep);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        margin: 0 0 14px;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2 {
+        font-family: var(--mincho);
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        margin: 0;
+        text-wrap: balance;
+      }
+
+      h1 {
+        font-size: clamp(30px, 5.4vw, 52px);
+        line-height: 1.35;
+      }
+
+      h2 {
+        font-size: clamp(24px, 3.6vw, 34px);
+        line-height: 1.45;
+      }
+
+      .phrase {
+        display: inline-block;
+      }
+
+      h3 {
+        font-size: 18px;
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      .hero-lead {
+        color: var(--soft-ink);
+        font-size: clamp(16px, 2vw, 18px);
+        margin: 22px 0 0;
+        max-width: 40em;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .button {
+        align-items: center;
+        border: 1px solid var(--persimmon-deep);
+        border-radius: 999px;
+        display: inline-flex;
+        font-size: 15px;
+        font-weight: 700;
+        justify-content: center;
+        min-height: 50px;
+        padding: 0 26px;
+        text-decoration: none;
+      }
+
+      .button.primary {
+        background: var(--persimmon-deep);
+        color: #fffaf1;
+      }
+
+      .button.primary:hover {
+        background: var(--ink);
+        border-color: var(--ink);
+      }
+
+      .button.secondary {
+        color: var(--persimmon-deep);
+      }
+
+      .button.secondary:hover {
+        background: var(--persimmon-soft);
+      }
+
+      .hero-points {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+        list-style: none;
+        margin: 30px 0 0;
+        padding: 0;
+        color: var(--soft-ink);
+        font-size: 14px;
+      }
+
+      .hero-points li::before {
+        color: var(--moss);
+        content: "✓ ";
+        font-weight: 700;
+      }
+
+      /* ---------- sections ---------- */
+
+      section {
+        padding: clamp(56px, 9vw, 96px) 0;
+      }
+
+      section + section {
+        border-top: 1px solid var(--line);
+      }
+
+      .section-head {
+        margin-bottom: clamp(28px, 4vw, 44px);
+        max-width: 44em;
+      }
+
+      .section-head p {
+        color: var(--soft-ink);
+        margin: 14px 0 0;
+      }
+
+      .alt {
+        background: var(--paper-2);
+      }
+
+      /* ---------- hero with product ---------- */
+
+      .hero .wrap {
+        align-items: center;
+        display: grid;
+        gap: clamp(36px, 5vw, 60px);
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      }
+
+      .hero h1 {
+        font-size: clamp(29px, 4.1vw, 44px);
+      }
+
+      .shots {
+        margin: 0;
+        padding: 0 0 58px;
+        position: relative;
+      }
+
+      .shots img {
+        background: var(--card);
+        display: block;
+        height: auto;
+        width: 100%;
+      }
+
+      .shots .screen {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 2px 4px rgba(33, 24, 18, 0.06), 0 24px 48px rgba(33, 24, 18, 0.16);
+      }
+
+      .shots .phone {
+        border: 5px solid var(--ink);
+        border-radius: 22px;
+        bottom: 0;
+        box-shadow: 0 18px 36px rgba(33, 24, 18, 0.26);
+        position: absolute;
+        right: -10px;
+        width: 33%;
+      }
+
+      .shots figcaption {
+        bottom: 0;
+        color: var(--mute);
+        font-size: 13px;
+        left: 0;
+        line-height: 1.6;
+        max-width: 62%;
+        position: absolute;
+      }
+
+      /* ---------- tools ---------- */
+
+      .tools {
+        display: grid;
+        gap: clamp(40px, 6vw, 64px);
+      }
+
+      .tool {
+        align-items: start;
+        display: grid;
+        gap: 20px clamp(24px, 4vw, 48px);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      }
+
+      .tool-shot {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        display: block;
+        overflow: hidden;
+      }
+
+      .tool-shot img {
+        aspect-ratio: 16 / 10;
+        display: block;
+        height: auto;
+        width: 100%;
+      }
+
+      .tool h3 {
+        align-items: baseline;
+        display: flex;
+        flex-wrap: wrap;
+        font-family: var(--mincho);
+        font-size: 25px;
+        gap: 2px 14px;
+      }
+
+      .tool h3 small {
+        color: var(--tool);
+        font-family: var(--gothic);
+        font-size: 14px;
+      }
+
+      .jobs {
+        list-style: none;
+        margin: 14px 0 0;
+        padding: 0;
+      }
+
+      .jobs a {
+        border-top: 1px solid var(--line);
+        display: grid;
+        gap: 0 14px;
+        grid-template-columns: 1fr auto;
+        padding: 14px 0;
+        text-decoration: none;
+      }
+
+      .jobs li:last-child a {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .jobs b {
+        font-size: 16px;
+      }
+
+      .jobs a:hover b {
+        color: var(--tool);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .jobs span {
+        color: var(--soft-ink);
+        font-size: 14.5px;
+        line-height: 1.75;
+      }
+
+      .jobs i {
+        align-self: center;
+        color: var(--tool);
+        font-size: 13px;
+        font-style: normal;
+        font-weight: 700;
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        white-space: nowrap;
+      }
+
+      .more {
+        color: var(--soft-ink);
+        margin: clamp(36px, 5vw, 52px) 0 0;
+        max-width: 44em;
+      }
+
+      /* ---------- set ---------- */
+
+      .set {
+        display: grid;
+        gap: clamp(28px, 4vw, 56px);
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      }
+
+      .set dl {
+        margin: 0;
+      }
+
+      .set dl div {
+        border-top: 1px solid var(--line);
+        padding: 18px 0;
+      }
+
+      .set dl div:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .set dt {
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .set dd {
+        color: var(--soft-ink);
+        font-size: 15px;
+        margin: 4px 0 0;
+      }
+
+      .book {
+        display: block;
+        text-decoration: none;
+      }
+
+      .book img {
+        border: 1px solid var(--line);
+        box-shadow: 0 2px 4px rgba(33, 24, 18, 0.06), 0 20px 40px rgba(33, 24, 18, 0.14);
+        display: block;
+        height: auto;
+        width: 100%;
+      }
+
+      .book span {
+        color: var(--persimmon-deep);
+        display: block;
+        font-weight: 700;
+        margin-top: 16px;
+      }
+
+      .book:hover span {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      /* ---------- price ---------- */
+
+      .price-line {
+        align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        margin: 0 0 28px;
+        padding-bottom: 24px;
+      }
+
+      .price-line b {
+        font-family: var(--mincho);
+        font-size: clamp(40px, 8vw, 62px);
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        line-height: 1.15;
+      }
+
+      .price-line b small {
+        font-size: 0.45em;
+        margin-left: 4px;
+      }
+
+      .price-line span {
+        color: var(--soft-ink);
+      }
+
+      .price-note {
+        color: var(--soft-ink);
+        font-size: 15px;
+        margin: 24px 0 0;
+        max-width: 48em;
+      }
+
+      .extra li::before {
+        color: var(--gold);
+        content: "＋";
+      }
+
+      /* ---------- steps ---------- */
+
+      .steps {
+        counter-reset: step;
+        display: grid;
+        gap: 0;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .steps li {
+        border-top: 1px solid var(--line);
+        counter-increment: step;
+        display: grid;
+        gap: 4px 22px;
+        grid-template-columns: 64px 1fr;
+        padding: 22px 0;
+      }
+
+      .steps li:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .steps li::before {
+        color: var(--gold);
+        content: counter(step, decimal-leading-zero);
+        font-family: var(--mincho);
+        font-size: 28px;
+        grid-row: span 2;
+        line-height: 1.2;
+      }
+
+      .steps p {
+        color: var(--soft-ink);
+        font-size: 15px;
+        margin: 0;
+      }
+
+      /* ---------- promises ---------- */
+
+      .promises {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      }
+
+      .promise-box {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 24px 26px;
+      }
+
+      .promise-box h3 {
+        margin-bottom: 12px;
+      }
+
+      .promise-box ul {
+        display: grid;
+        gap: 10px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .promise-box li {
+        font-size: 15px;
+        padding-left: 1.5em;
+        position: relative;
+      }
+
+      .promise-box li::before {
+        font-weight: 700;
+        left: 0;
+        position: absolute;
+      }
+
+      .do li::before {
+        color: var(--moss);
+        content: "○";
+      }
+
+      .dont li::before {
+        color: var(--persimmon-deep);
+        content: "×";
+      }
+
+      .promise-box li span {
+        color: var(--soft-ink);
+        display: block;
+        font-size: 13.5px;
+      }
+
+      /* ---------- maker ---------- */
+
+      .maker {
+        align-items: start;
+        display: grid;
+        gap: clamp(24px, 4vw, 56px);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      }
+
+      .maker-copy h2 {
+        margin-bottom: 18px;
+      }
+
+      .maker-copy p {
+        color: var(--soft-ink);
+        margin: 0 0 14px;
+      }
+
+      .facts {
+        display: grid;
+        gap: 12px;
+        margin: 0;
+      }
+
+      .facts div {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--moss);
+        border-radius: 10px;
+        padding: 14px 18px;
+      }
+
+      .facts dt {
+        font-weight: 700;
+      }
+
+      .facts dd {
+        color: var(--soft-ink);
+        font-size: 14px;
+        margin: 2px 0 0;
+      }
+
+      .text-link {
+        color: var(--persimmon-deep);
+        font-weight: 700;
+      }
+
+      /* ---------- faq ---------- */
+
+      .faq {
+        display: grid;
+        gap: 10px;
+      }
+
+      .faq details {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 0 20px;
+      }
+
+      .faq summary {
+        cursor: pointer;
+        font-weight: 700;
+        list-style: none;
+        padding: 18px 28px 18px 0;
+        position: relative;
+      }
+
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq summary::after {
+        color: var(--persimmon-deep);
+        content: "+";
+        font-size: 22px;
+        line-height: 1;
+        position: absolute;
+        right: 0;
+        top: 18px;
+      }
+
+      .faq details[open] summary::after {
+        content: "−";
+      }
+
+      .faq details p {
+        color: var(--soft-ink);
+        font-size: 15px;
+        margin: 0 0 18px;
+      }
+
+      /* ---------- contact ---------- */
+
+      .contact {
+        background: var(--ink);
+        color: #fffaf1;
+      }
+
+      .contact .section-label {
+        color: var(--gold);
+      }
+
+      .contact-inner {
+        display: grid;
+        gap: 28px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+      }
+
+      .contact p {
+        color: rgba(255, 250, 241, 0.78);
+        margin: 14px 0 0;
+      }
+
+      .contact-card {
+        background: rgba(255, 250, 241, 0.06);
+        border: 1px solid rgba(255, 250, 241, 0.2);
+        border-radius: 18px;
+        padding: 26px;
+      }
+
+      .contact-card ol {
+        display: grid;
+        gap: 8px;
+        margin: 0 0 20px;
+        padding-left: 1.3em;
+        font-size: 15px;
+      }
+
+      .contact .button.primary {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--ink);
+        width: 100%;
+      }
+
+      .contact .button.primary:hover {
+        background: #fffaf1;
+        border-color: #fffaf1;
+      }
+
+      .pending {
+        color: rgba(255, 250, 241, 0.7);
+        font-size: 13px;
+        margin: 10px 0 0;
+        text-align: center;
+      }
+
+      footer {
+        background: var(--ink);
+        border-top: 1px solid rgba(255, 250, 241, 0.14);
+        color: rgba(255, 250, 241, 0.6);
+        font-size: 13px;
+        padding: 22px 0 28px;
+      }
+
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        justify-content: space-between;
+      }
+
+      footer a {
+        color: rgba(255, 250, 241, 0.85);
+      }
+
+      @media (max-width: 760px) {
+        .site-header nav a:not(.nav-cta) {
+          display: none;
+        }
+
+        .hero .wrap,
+        .tool,
+        .set,
+        .maker,
+        .contact-inner {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .shots .phone {
+          right: 0;
+        }
+
+        .steps li {
+          grid-template-columns: 44px 1fr;
+          gap: 4px 14px;
+        }
+
+        .steps li::before {
+          font-size: 22px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../../">オルタ</a>
+        <nav aria-label="ページ内">
+          <a href="#tools">道具の見本</a>
+          <a href="#set">お渡しするもの</a>
+          <a href="#price">料金とサポート</a>
+          <a href="#faq">よくある質問</a>
+          <a class="nav-cta" href="#contact">相談する</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <div>
+            <h1 id="hero-title"><span class="phrase">毎月くり返す</span><span class="phrase">事務を1つ、</span><span class="phrase">道具にして</span><span class="phrase">お渡しします。</span></h1>
+            <p class="hero-lead">
+              日報、台帳、写真の仕分け、申し送り。工場・農園・工務店・旅館の面倒な事務を、会社専用の小さな道具にします。
+            </p>
+            <div class="actions">
+              <a class="button primary" href="#tools">見本を触ってみる</a>
+              <a class="button secondary" href="#contact">無料で相談する</a>
+            </div>
+            <ul class="hero-points">
+              <li>1業務 150,000円（税込）の買い切り</li>
+              <li>説明書つき</li>
+              <li>1年間のサポートつき</li>
+            </ul>
+          </div>
+          <figure class="shots">
+            <picture>
+              <source srcset="../../assets/portfolio/tool-factory-sds.webp" type="image/webp" />
+              <img class="screen" src="../../assets/portfolio/tool-factory-sds.jpg" alt="工場ノートのパソコン画面。左にSDSの原本、右に読み取った内容が並んでいる" decoding="async" width="1280" height="800" />
+            </picture>
+            <picture>
+              <source srcset="../../assets/portfolio/tool-factory-phone.webp" type="image/webp" />
+              <img class="phone" src="../../assets/portfolio/tool-factory-phone.jpg" alt="工場ノートのスマホ画面。不良率と朝礼の報告文が出ている" decoding="async" width="750" height="1480" />
+            </picture>
+            <figcaption>見本「工場ノート」の画面。会社名や数字は架空です。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="tools" aria-labelledby="tools-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="tools-title"><span class="phrase">作れる道具を、</span><span class="phrase">触って確かめてください</span></h2>
+            <p>
+              業種ごとの見本です。1行が1業務で、押すとその画面が開きます。数字や文章を書き換えて試せます。会社名や数字はすべて架空で、実際に納めたものではありません。
+            </p>
+          </div>
+
+          <div class="tools">
+            <article class="tool" style="--tool: #353c45">
+              <a class="tool-shot" href="../../samples/factory/" target="_blank" rel="noreferrer">
+                <picture>
+                  <source srcset="../../assets/portfolio/sample-factory.webp" type="image/webp" />
+                  <img src="../../assets/portfolio/sample-factory.jpg" alt="工場ノートを開く。薬品の台帳の画面" loading="lazy" decoding="async" width="1280" height="800" />
+                </picture>
+              </a>
+              <div>
+                <h3>工場ノート <small>小さな工場に</small></h3>
+                <ul class="jobs">
+                  <li><a href="../../samples/factory/#ledger" target="_blank" rel="noreferrer"><b>薬品の台帳とSDSの読み取り</b><i>試す ↗</i><span>SDSから要るところを抜き出し、古いSDSやリスクアセスメントの漏れを知らせます。</span></a></li>
+                  <li><a href="../../samples/factory/#report" target="_blank" rel="noreferrer"><b>検査の日報</b><i>試す ↗</i><span>不良の数を入れると、不良率と朝礼の報告文ができます。</span></a></li>
+                  <li><a href="../../samples/factory/#manual" target="_blank" rel="noreferrer"><b>ベテランの作業の手順書</b><i>試す ↗</i><span>録音した話を手順書にします。スタッフの母国語でも出せます。</span></a></li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="tool" style="--tool: #4b5a1c">
+              <a class="tool-shot" href="../../samples/farm/" target="_blank" rel="noreferrer">
+                <picture>
+                  <source srcset="../../assets/portfolio/sample-farm.webp" type="image/webp" />
+                  <img src="../../assets/portfolio/sample-farm.jpg" alt="畑ノートを開く。今日の作業の画面" loading="lazy" decoding="async" width="1280" height="800" />
+                </picture>
+              </a>
+              <div>
+                <h3>畑ノート <small>農園・農業法人に</small></h3>
+                <ul class="jobs">
+                  <li><a href="../../samples/farm/#today" target="_blank" rel="noreferrer"><b>作業の割り当て表</b><i>試す ↗</i><span>1回入れると、スタッフの母国語の表も同時にできます。</span></a></li>
+                  <li><a href="../../samples/farm/#spray" target="_blank" rel="noreferrer"><b>農薬を使う前の確認</b><i>試す ↗</i><span>混ぜる前に、濃さ・回数・収穫日をラベルの決まりと見比べます。</span></a></li>
+                  <li><a href="../../samples/farm/#ship" target="_blank" rel="noreferrer"><b>出荷と手間の集計</b><i>試す ↗</i><span>品目ごとに、1時間あたりの売上を出します。</span></a></li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="tool" style="--tool: #1f4a3d">
+              <a class="tool-shot" href="../../samples/construction/" target="_blank" rel="noreferrer">
+                <picture>
+                  <source srcset="../../assets/portfolio/sample-construction.webp" type="image/webp" />
+                  <img src="../../assets/portfolio/sample-construction.jpg" alt="現場ノートを開く。工事写真の仕分けの画面" loading="lazy" decoding="async" width="1280" height="800" />
+                </picture>
+              </a>
+              <div>
+                <h3>現場ノート <small>工務店・建設会社に</small></h3>
+                <ul class="jobs">
+                  <li><a href="../../samples/construction/#photos" target="_blank" rel="noreferrer"><b>工事写真の仕分け</b><i>試す ↗</i><span>場所ごとに分けて、足りない写真を、隠れて撮れなくなる前に知らせます。</span></a></li>
+                  <li><a href="../../samples/construction/#report" target="_blank" rel="noreferrer"><b>日報</b><i>試す ↗</i><span>現場から届いた短いメッセージを、1枚にまとめます。</span></a></li>
+                  <li><a href="../../samples/construction/#quote" target="_blank" rel="noreferrer"><b>見積</b><i>試す ↗</i><span>前の見積から単価を持ってきて、仕入れ値が古い項目を知らせます。</span></a></li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="tool" style="--tool: #1c4358">
+              <a class="tool-shot" href="../../samples/ryokan/" target="_blank" rel="noreferrer">
+                <picture>
+                  <source srcset="../../assets/portfolio/sample-ryokan.webp" type="image/webp" />
+                  <img src="../../assets/portfolio/sample-ryokan.jpg" alt="帳場ノートを開く。今夜のお客様の画面" loading="lazy" decoding="async" width="1280" height="800" />
+                </picture>
+              </a>
+              <div>
+                <h3>帳場ノート <small>旅館・民宿に</small></h3>
+                <ul class="jobs">
+                  <li><a href="../../samples/ryokan/#today" target="_blank" rel="noreferrer"><b>申し送りの表</b><i>試す ↗</i><span>1つの予約一覧から、厨房・客室・送迎の表に分けます。</span></a></li>
+                  <li><a href="../../samples/ryokan/#reviews" target="_blank" rel="noreferrer"><b>口コミへの返信</b><i>試す ↗</i><span>下書きまで作ります。読んで直して、送るのは宿の方です。</span></a></li>
+                  <li><a href="../../samples/ryokan/#inquiries" target="_blank" rel="noreferrer"><b>外国語の問い合わせ</b><i>試す ↗</i><span>先に決めた「宿の決まり」だけを使って、返事を下書きします。</span></a></li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <p class="more">
+            ここに無い業種や業務でもかまいません。毎週くり返していて、やり方を言葉で説明できる仕事なら、道具にできることがあります。各見本の「減る時間」の画面では、御社の件数を入れて、減る時間の目安を計算できます。
+          </p>
+        </div>
+      </section>
+
+      <section id="set" class="alt" aria-labelledby="set-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="set-title"><span class="phrase">使いこなせるところまでを、</span><span class="phrase">1つにしてお渡しします</span></h2>
+          </div>
+          <div class="set">
+            <a class="book" href="../../samples/factory/manual/" target="_blank" rel="noreferrer">
+              <picture>
+                <source srcset="../../assets/portfolio/tool-manual.webp" type="image/webp" />
+                <img src="../../assets/portfolio/tool-manual.jpg" alt="工場ノートの説明書の見本。表紙と、番号つきの画面で手順を説明したページ" loading="lazy" decoding="async" width="1280" height="800" />
+              </picture>
+              <span>説明書の見本を開く ↗</span>
+            </a>
+            <dl>
+              <div>
+                <dt>道具</dt>
+                <dd>御社の項目・言葉・決まりに合わせて、注文を受けてから作ります。</dd>
+              </div>
+              <div>
+                <dt>説明書</dt>
+                <dd>いつ、だれが、何をするか。困ったときの直し方と、担当が替わるときの引き継ぎ、練習問題まで入っています。紙に出せます。</dd>
+              </div>
+              <div>
+                <dt>使い方の説明会</dt>
+                <dd>実際に使う方と一緒に、画面を動かしながらオンラインで行います。</dd>
+              </div>
+              <div>
+                <dt>1年間のサポート</dt>
+                <dd>不具合の直しと、使い方の質問をお受けします。</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="price" aria-labelledby="price-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="price-title">料金とサポートの範囲</h2>
+          </div>
+          <p class="price-line"><b>150,000<small>円</small></b><span>1業務・税込・買い切り（前払い）</span></p>
+          <div class="promises">
+            <div class="promise-box do">
+              <h3>この料金に入っているもの</h3>
+              <ul>
+                <li>道具・説明書・使い方の説明会</li>
+                <li>1年間の不具合の直し<span>見積書に書いた動きをしなくなったら、直します。</span></li>
+                <li>1年間の使い方の質問<span>メールでお受けし、2営業日以内にお返事します。</span></li>
+                <li>説明書の直し<span>道具を直したときは、説明書も合わせて直します。</span></li>
+              </ul>
+            </div>
+            <div class="promise-box extra">
+              <h3>別にかかるもの</h3>
+              <ul>
+                <li>AIサービスの利用料<span>AIを使う道具の場合だけです。御社のご契約になり、使う量で変わるので、見積もりのときに目安をお伝えします。</span></li>
+                <li>2つ目からの業務や、機能を足すこと<span>そのつど、先にお見積もりします。</span></li>
+                <li>AIサービスが終わったり、大きく変わったりしたときの作り替え<span>こちらでは止められない変更のため、別のお見積もりになります。</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="price-note">
+            1年が過ぎても、道具はそのまま使えます。サポートを続けたい場合だけ、延長をご相談ください。こちらから自動で料金をいただくことはありません。
+          </p>
+        </div>
+      </section>
+
+      <section class="alt" aria-labelledby="flow-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="flow-title">ご相談からお渡しまで</h2>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>無料相談（オンライン30分）</h3>
+              <p>面倒な事務は何か、だれが週に何時間かけているかを伺います。</p>
+            </li>
+            <li>
+              <h3>業務を1つに決めて、お見積もり</h3>
+              <p>何ができて、何ができないかと、お渡しの時期を書面にします。ここで断っていただいてかまいません。</p>
+            </li>
+            <li>
+              <h3>お申し込み・お支払い</h3>
+              <p>書面の内容に納得いただけたら、前払いでお支払いいただき、作り始めます。</p>
+            </li>
+            <li>
+              <h3>途中で触っていただく</h3>
+              <p>実際に使う方に試していただき、言葉や順番を直します。</p>
+            </li>
+            <li>
+              <h3>お渡しと説明会</h3>
+              <p>説明書を見ながら一緒に動かします。この日から1年間のサポートが始まります。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="maker-title">
+        <div class="wrap maker">
+          <div class="maker-copy">
+            <h2 id="maker-title">作り手について</h2>
+            <p>オルタと申します。製造業の会社で働きながら、個人で道具とWebの制作を請け負っています。</p>
+            <p>相談を伺うのも、作るのも、サポートするのも同じ1人です。制作にはAI（Claude・Codex）を使います。</p>
+            <p><a class="text-link" href="../../#works">これまでに作ったWebアプリを見る →</a></p>
+          </div>
+          <dl class="facts">
+            <div>
+              <dt>社内の仕組みづくり（本業）</dt>
+              <dd>ノーコードのデータベースとBIツールの社内導入を、試験導入の段階から担当しています。</dd>
+            </div>
+            <div>
+              <dt>薬品の管理（本業）</dt>
+              <dd>安全データシート（SDS）の作成と、リスクアセスメントの実務を扱っています。</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="faq" class="alt" aria-labelledby="faq-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="faq-title">よくある質問</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>見本の道具を、そのまま買えますか？</summary>
+              <p>見本は動きを確かめていただくためのもので、入力の保存や、AIによる読み取りはしません。ご注文のあとに、御社の項目や決まりに合わせて作ります。</p>
+            </details>
+            <details>
+              <summary>AIが間違えたらどうなりますか？</summary>
+              <p>AIは間違えることがあります。そのため、AIの仕事は抜き出しと下書きまでにして、人が確かめる画面を必ず入れます。分からないことは［未確認］と残し、危険や品質の判断と、外への送信は御社の方が行います。</p>
+            </details>
+            <details>
+              <summary>会社の情報をAIに渡しても大丈夫ですか？</summary>
+              <p>入力した内容を学習に使わない契約や設定で使います。どの情報をAIに渡すかは、作る前に書面でお見せします。渡したくない情報があれば、渡さない作りにします。</p>
+            </details>
+            <details>
+              <summary>パソコンが苦手な人でも使えますか？</summary>
+              <p>作っている途中で、実際に使う方に触っていただきます。迷ったところを直してからお渡しします。説明書には、番号つきの画面と練習問題を入れます。</p>
+            </details>
+            <details>
+              <summary>どのくらいでできますか？</summary>
+              <p>業務の内容で変わるので、お見積もりのときに時期を書面でお伝えします。</p>
+            </details>
+            <details>
+              <summary>道具やデータはだれのものですか？</summary>
+              <p>どちらも御社のものです。御社のアカウントに置き、パスワードはお預かりしません。</p>
+            </details>
+            <details>
+              <summary>遠方でも頼めますか？</summary>
+              <p>はい。相談も説明会もオンラインで行います。</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-inner">
+          <div>
+            <h2 id="contact-title"><span class="phrase">いちばん面倒な事務を、</span><span class="phrase">1つ教えてください。</span></h2>
+            <p>道具にできるかどうかを、30分の無料相談でお答えします。向いていない場合は、そうお伝えします。</p>
+          </div>
+          <div class="contact-card">
+            <ol>
+              <li>相談フォームに、会社の名前と、減らしたい事務を書いて送る</li>
+              <li>2営業日以内に、日程の候補をお返事します</li>
+              <li>オンラインで30分お話しします</li>
+            </ol>
+            <a
+              class="button primary"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSeMB9GDxGEn1TllvckzuRugKeX6wPXAreuycx0qSUFrAntv_A/viewform"
+              target="_blank"
+              rel="noreferrer"
+            >相談フォームを開く ↗</a>
+            <p class="pending">Googleフォームが開きます。ログインは不要です。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© オルタ</span>
+        <a href="../">ホームページ制作・Instagram運用はこちら</a>
+        <a href="../../">ポートフォリオのトップへ</a>
+      </div>
+    </footer>
+  </body>
+</html>

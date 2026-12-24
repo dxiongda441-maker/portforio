@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>工場ノートの説明書｜道具といっしょにお渡しする説明書の見本</title>
+  <meta name="description" content="「工場ノート」の説明書の見本です。毎日の使い方、練習問題、AIに任せないこと、困ったときの直し方をまとめています。会社名・薬品・数字はすべて架空です。">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../../assets/favicon.svg">
+  <!-- 紙に出しても画像が欠けないように、この説明書の画像には loading="lazy" と decoding="async" を付けない -->
+  <style>
+    :root {
+      --sumi: #1f282c;
+      --usuzumi: #566268;
+      --hai: #353c45;
+      --hai-usui: #eef0f2;
+      --ki: #f2b90c;
+      --ki-usui: #fff6d9;
+      --shu: #a53d26;
+      --line: #d3dad9;
+      --gothic: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #dfe3e4;
+      color: var(--sumi);
+      font: 16px/1.8 var(--gothic);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #d99a2b; outline-offset: 2px; }
+
+    .sample-bar { background: var(--sumi); color: #eef2f2; font-size: 12px; line-height: 1.6; text-align: center; padding: 6px 16px; }
+    .sample-bar a { color: #f0cf8c; }
+
+    .book { max-width: 820px; margin: 0 auto; background: #fff; }
+    .book > * { padding-left: clamp(18px, 6vw, 64px); padding-right: clamp(18px, 6vw, 64px); }
+
+    /* 表紙 */
+    .cover { background: var(--hai); color: #fff; border-bottom: 8px solid var(--ki); padding-top: clamp(40px, 9vw, 80px); padding-bottom: clamp(30px, 6vw, 52px); }
+    .cover p { margin: 0; }
+    .cover h1 { margin: 0 0 clamp(28px, 7vw, 56px); font-size: clamp(32px, 8vw, 54px); line-height: 1.35; letter-spacing: 0.04em; }
+    .cover h1 small { display: block; font-size: 0.5em; font-weight: 600; letter-spacing: 0.06em; }
+    .cover dl { display: flex; flex-wrap: wrap; gap: 6px 32px; margin: 0; font-size: 14px; }
+    .cover dl div { display: flex; gap: 10px; }
+    .cover dt { opacity: 0.75; }
+    .cover dd { margin: 0; }
+
+    section { padding-top: 40px; padding-bottom: 44px; }
+    section + section { border-top: 1px solid var(--line); }
+
+    h2 { display: flex; gap: 14px; align-items: baseline; margin: 0 0 12px; font-size: clamp(22px, 5vw, 27px); line-height: 1.45; }
+    h2 b { color: var(--hai); font-size: 1.3em; line-height: 1; border-bottom: 5px solid var(--ki); padding-bottom: 2px; }
+    h3 { margin: 28px 0 8px; font-size: 18px; line-height: 1.5; }
+    p { margin: 0 0 14px; }
+
+    figure { margin: 20px 0; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+
+    /* 画面の番号とそろえた手順 */
+    .steps { list-style: none; margin: 0 0 20px; padding: 0; counter-reset: s; }
+    .steps li { position: relative; padding: 6px 0 6px 44px; counter-increment: s; }
+    .steps li::before { content: counter(s); position: absolute; left: 0; top: 6px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--sumi); background: var(--ki); font-weight: 700; line-height: 26px; text-align: center; }
+
+    .side { display: grid; gap: 0 24px; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); align-items: start; }
+    .side figure { margin: 4px 0 20px; }
+
+    table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 15px; line-height: 1.7; }
+    th, td { padding: 10px 12px 10px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+    tr:last-child > * { border-bottom: 1px solid var(--line); }
+    thead th { border-top: 0; color: var(--usuzumi); font-size: 13px; }
+    tbody th { width: 34%; }
+
+    .drill { margin: 24px 0 0; padding: 18px 20px; background: var(--ki-usui); border-left: 6px solid var(--ki); }
+    .drill h3 { margin: 0 0 6px; }
+    .drill p { margin: 0; }
+    .drill .answer { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #c9a63a; font-size: 15px; }
+
+    .human { padding: 0; margin: 0; list-style: none; }
+    .human li { padding: 12px 0; border-top: 1px solid var(--line); }
+    .human li:last-child { border-bottom: 1px solid var(--line); }
+    .human b { display: block; }
+
+    .check { list-style: none; margin: 0; padding: 0; }
+    .check li { position: relative; padding: 6px 0 6px 34px; }
+    .check li::before { content: ""; position: absolute; left: 0; top: 11px; width: 18px; height: 18px; border: 2px solid var(--hai); }
+
+    .fill td { height: 46px; }
+    .red { color: var(--shu); font-weight: 700; }
+    .fine { color: var(--usuzumi); font-size: 14px; }
+
+    @media (max-width: 640px) {
+      .side { grid-template-columns: minmax(0, 1fr); }
+      .stack thead { display: none; }
+      .stack tr { display: block; padding: 10px 0; border-top: 1px solid var(--line); }
+      .stack tr:last-child { border-bottom: 1px solid var(--line); }
+      .stack th, .stack td, .stack tr:last-child > * { display: block; width: auto; padding: 0; border: 0; }
+    }
+
+    @page { size: A4; margin: 14mm 15mm; }
+    @media print {
+      body { background: #fff; font-size: 10.5pt; line-height: 1.7; }
+      .sample-bar { background: none; color: var(--usuzumi); padding: 0 0 6px; }
+      .sample-bar a { display: none; }
+      .book { max-width: none; }
+      .book > * { padding-left: 0; padding-right: 0; }
+      .cover { padding: 18mm 10mm 10mm; margin-bottom: 4mm; }
+      section { padding: 7mm 0; }
+      section + section { border-top: 0; }
+      .page { break-before: page; padding-top: 0; }
+      h2, h3 { break-after: avoid; }
+      figure, .drill, .steps li, tr, .human li { break-inside: avoid; }
+      figure { margin: 3mm 0; }
+      figure img { width: 80%; }
+      .tall img { width: 60%; }
+      .side figure img { width: 100%; }
+      .steps { margin-bottom: 4mm; }
+      .steps li { padding: 3px 0 3px 34px; }
+      .steps li::before { top: 3px; width: 22px; height: 22px; font-size: 9pt; line-height: 18px; }
+      .drill { margin-top: 4mm; padding: 3mm 5mm; }
+      table { font-size: 10pt; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sample-bar">
+    これは説明書の見本です。会社名・薬品・数字はすべて架空です。
+    <a href="../../../service/tools/">料金とサポートを見る</a>
+  </div>
+
+  <main class="book">
+    <header class="cover">
+      <h1>工場ノート<small>使い方の教科書</small></h1>
+      <dl>
+        <div><dt>使う会社</dt><dd>つばくろ塗装工業</dd></div>
+        <div><dt>この版の日付</dt><dd>2027年1月20日</dd></div>
+        <div><dt>作った人</dt><dd>オルタ</dd></div>
+      </dl>
+    </header>
+
+    <section aria-labelledby="m-1">
+      <h2 id="m-1"><b>1</b>いつ、だれが、何をするか</h2>
+      <p>全部を覚えなくて大丈夫です。自分の行だけ見て、その章を開いてください。</p>
+      <table class="stack">
+        <thead><tr><th scope="col">いつ</th><th scope="col">だれが</th><th scope="col">すること</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">毎朝、朝礼の前</th><td>検査の担当</td><td>不良の数を入れて、報告文を作る（2章）</td></tr>
+          <tr><th scope="row">SDSが届いた日</th><td>薬品の担当</td><td>読み取った内容を原本と見比べて、台帳に載せる（3章）</td></tr>
+          <tr><th scope="row">月のはじめ</th><td>薬品の担当</td><td>台帳の赤い字を、上から順に片付ける（4章）</td></tr>
+          <tr><th scope="row">作業を教えたいとき</th><td>ベテランと現場の長</td><td>話を録音して、手順書にする（5章）</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">SDSは、薬品の仕入先が出す「安全データシート」のことです。危険なところ、保管のしかた、身に着けるものが書いてあります。</p>
+    </section>
+
+    <section class="page" aria-labelledby="m-2">
+      <h2 id="m-2"><b>2</b>検査の日報</h2>
+      <p>昨日の数を入れると、不良率の計算と朝礼の報告文ができます。</p>
+      <figure class="tall"><img src="report.webp" width="1568" height="1770" alt="検査の日報の画面。1は数を入れる欄、2は赤い字の不良率、3は原因と手当ての欄、4は報告文をコピーするボタン"></figure>
+      <ol class="steps">
+        <li>製品ごとに、検査した数と不良の数を入れます。</li>
+        <li>赤い字を見ます。目安の5%を超えた製品です。</li>
+        <li>原因と手当てを、現場で聞いて書き入れます。</li>
+        <li>「報告文をコピー」を押します。赤い字の製品があるのに原因が空のときは、コピーできません。</li>
+      </ol>
+      <div class="drill">
+        <h3>練習1</h3>
+        <p><a href="../#report">日報の画面</a>を開いて、カバーの「たれ」を12から20に変えてください。カバーの不良率は何%になりますか。</p>
+        <p class="answer"><b>答え：9.6%</b>　不良は3＋20＋2で25個。25÷260で9.6%です。目安の5%を超えるので、原因と手当てを書き入れます。</p>
+      </div>
+    </section>
+
+    <section class="page" aria-labelledby="m-3">
+      <h2 id="m-3"><b>3</b>SDSの読み取り</h2>
+      <p>AIがSDSから要るところを抜き出します。合っているかどうかは、必ず人が原本と見比べます。</p>
+      <figure><img src="sds.webp" width="1568" height="1318" alt="SDSの読み取りの画面。1は左にあるSDSの原本、2は原本の場所を示すボタン、3は原本と同じだったときに付ける印"></figure>
+      <div class="side">
+        <ol class="steps">
+          <li>左がSDSの原本、右がAIの読み取った内容です。</li>
+          <li>「原本の第○項を見る」を押すと、もとの文に色が付きます。スマホでは、すぐ下にもとの文が出ます。</li>
+          <li>同じだったら印を付けます。違っていたら印を付けずに止めて、薬品の担当に知らせます。</li>
+          <li>SDSに書いていないことは、空欄で残ります。仕入先に聞いて書き入れます。</li>
+          <li>全部そろうと「台帳に載せる」が効きます。</li>
+        </ol>
+        <figure><img src="sds-end.webp" width="800" height="558" alt="読み取りの最後。4は仕入先に聞いて書き入れる手袋の材質の欄、5は台帳に載せるボタン"></figure>
+      </div>
+      <div class="drill">
+        <h3>練習2</h3>
+        <p><a href="../#sds">読み取りの画面</a>の「剥離剤R」は、脱脂剤（アルカリ性）と同じ棚に置いてよいですか。SDSの第何項に書いてありますか。</p>
+        <p class="answer"><b>答え：置けません。第7項です。</b>　「アルカリ性の製品と離して置く」とあります。</p>
+      </div>
+    </section>
+
+    <section class="page" aria-labelledby="m-4">
+      <h2 id="m-4"><b>4</b>薬品の台帳</h2>
+      <p>月のはじめに開いて、赤い字が無くなるまで片付けます。</p>
+      <figure><img src="ledger.webp" width="1568" height="982" alt="薬品の台帳の画面。1は件数、2は手当てが必要なものだけに絞るボタン、3は赤い字の知らせ、4は変わったところを見るボタン"></figure>
+      <ol class="steps">
+        <li>「手当てが必要」の件数を見ます。0件なら、今月はこれで終わりです。</li>
+        <li>「手当てが必要なものだけ」を押して、絞り込みます。</li>
+        <li>赤い字が、次にすることです。</li>
+        <li>ボタンを押すと、SDSの変わったところや、仕入先へのメールの下書きが出ます。</li>
+      </ol>
+      <h3>赤い字が出たら</h3>
+      <table class="stack">
+        <tbody>
+          <tr><th scope="row"><span class="red">リスクアセスメントがまだです</span></th><td>終わるまで、その薬品を現場に出しません。化学物質管理者に頼みます。</td></tr>
+          <tr><th scope="row"><span class="red">SDSが新しくなりました</span></th><td>変わったところを開いて、化学物質管理者に見直しを頼みます。</td></tr>
+          <tr><th scope="row"><span class="red">発行から5年たっています</span></th><td>下書きの［　］を埋めて、仕入先に最新版があるかを聞きます。</td></tr>
+        </tbody>
+      </table>
+      <div class="drill">
+        <h3>練習3</h3>
+        <p><a href="../#ledger">台帳の画面</a>で「洗浄用シンナー」のメールの下書きを開き、そのままコピーを押してください。何が起きますか。</p>
+        <p class="answer"><b>答え：コピーできません。</b>　［仕入先の担当者名］と［お名前］が残っているためです。書き入れると、コピーできます。</p>
+      </div>
+    </section>
+
+    <section class="page" aria-labelledby="m-5">
+      <h2 id="m-5"><b>5</b>ベテランの作業を手順書にする</h2>
+      <p>スマホで録音した話が、紙に出せる手順書になります。</p>
+      <figure class="tall"><img src="procedure.webp" width="1568" height="1638" alt="手順書の画面。1は録音した話、2は本人に聞いて埋める欄、3は話のどこから取ったかの印、4は言葉の切り替え"></figure>
+      <ol class="steps">
+        <li>録音した話が文字になっています。聞き違いが無いか、本人と読みます。</li>
+        <li>話に出てこなかった数字を、本人に聞いて入れます。塗料の説明書とも見比べます。</li>
+        <li>緑の印は、話のどこから取ったかです。話に無い手順は「話には無し」と出ます。</li>
+        <li>スタッフの言葉に切り替えて、紙に出します。貼る前に、確かめた人が名前と日付を書きます。</li>
+      </ol>
+      <p class="fine">外国語の手順書は、その言葉が分かる人に一度読んでもらってから貼ってください。</p>
+    </section>
+
+    <section class="page" aria-labelledby="m-6">
+      <h2 id="m-6"><b>6</b>AIに任せないこと</h2>
+      <p>AIの仕事は、抜き出す・並べる・下書きするまでです。次の4つは、必ず人が決めます。</p>
+      <ul class="human">
+        <li><b>薬品が危ないかどうか、保護具を替えるかどうか</b>化学物質管理者が決めます。</li>
+        <li><b>手順書の割合や時間</b>作業をしている本人に聞き、塗料の説明書で確かめます。</li>
+        <li><b>不良の原因</b>現場で見て決めます。</li>
+        <li><b>仕入先へメールを送ること</b>担当者が読んでから送ります。</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="m-7">
+      <h2 id="m-7"><b>7</b>困ったとき</h2>
+      <table class="stack">
+        <tbody>
+          <tr><th scope="row">コピーできない</th><td>［　］や空の欄が残っています。ボタンの横の赤い字に、残っているところが出ます。</td></tr>
+          <tr><th scope="row">「数が合いません」と出る</th><td>不良の数が、検査した数より多くなっています。入れた数を見直します。</td></tr>
+          <tr><th scope="row">台帳に載せられない</th><td>「あと○つ」と出ている数だけ、印か書き入れが残っています。</td></tr>
+          <tr><th scope="row">手順書が紙に出せない</th><td>［未確認］の数字が残っています。本人に聞いて入れます。</td></tr>
+          <tr><th scope="row">画面が開かない</th><td>ほかのホームページが開くかを見ます。開かなければ、ネットの不調です。</td></tr>
+          <tr><th scope="row">それでも直らない</th><td>画面を写真に撮って、9章の連絡先へ送ってください。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="page" aria-labelledby="m-8">
+      <h2 id="m-8"><b>8</b>担当が替わるとき</h2>
+      <p>前の担当と新しい担当が、並んで進めます。</p>
+      <ul class="check">
+        <li>この教科書を渡し、1章で自分の行を確かめる</li>
+        <li>練習1〜3を、新しい担当が自分の手でやってみる</li>
+        <li>6章「AIに任せないこと」を、声に出して読む</li>
+        <li>新しい担当が使えるようにして、前の担当が使えないようにする</li>
+        <li>9章の名前と連絡先を書き直す</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="m-9">
+      <h2 id="m-9"><b>9</b>サポートと連絡先</h2>
+      <p>サポートの期間は、2027年1月20日から2028年1月19日までの1年間です。期間が過ぎても、道具はそのまま使えます。</p>
+      <table class="stack">
+        <tbody>
+          <tr><th scope="row">サポートに入っているもの</th><td>不具合の直し、使い方の質問、この教科書の直し</td></tr>
+          <tr><th scope="row">別に見積もりするもの</th><td>機能や項目を足すこと、AIのサービスが終わったり大きく変わったりしたときの作り替え</td></tr>
+        </tbody>
+      </table>
+      <h3>書き入れておくところ</h3>
+      <table class="fill">
+        <tbody>
+          <tr><th scope="row">検査の担当</th><td></td></tr>
+          <tr><th scope="row">薬品の担当</th><td></td></tr>
+          <tr><th scope="row">化学物質管理者</th><td></td></tr>
+          <tr><th scope="row">オルタの連絡先</th><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

@@ -9,6 +9,7 @@
 wrangler.jsonc
 node_modules
 .wrangler
-docs
-tools
+# 先頭の / は「リポジトリ直下だけ」の意味。外すと service/tools/ のような同じ名前のフォルダまで消える（0022）
+/docs
+/tools
 *.md

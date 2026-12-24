@@ -68,6 +68,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 20px; border-radius: 8px; border: 1.5px solid var(--omo); background: var(--shiro); color: var(--omo); font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; }
 .btn-main { background: var(--omo); color: #fff; }
+.btn:disabled { opacity: 0.45; cursor: default; }
 
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1.5px solid var(--omo); border-radius: 8px; overflow: hidden; background: var(--shiro); }
 .seg button { min-height: 46px; padding: 4px; border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--omo); font-size: 14px; font-weight: 600; line-height: 1.3; cursor: pointer; }
@@ -88,7 +89,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .rows > li:first-child { border-top: 0; }
 .rows .mark { grid-row: 1 / 3; }
 .rows .who { margin: 0; font-weight: 700; }
-.rows .who span { font-weight: 400; color: var(--usuzumi); font-size: 14px; margin-left: 8px; }
+.rows .who span { display: inline-block; font-weight: 400; color: var(--usuzumi); font-size: 14px; margin-left: 8px; }
 .rows ul { grid-column: 2; margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.65; }
 .rows .must { color: var(--shu); font-weight: 700; }
 
@@ -166,6 +167,7 @@ input[type="checkbox"] { width: 24px; height: 24px; margin: 0; flex: none; accen
 .manual .why { margin: 2px 0 0; font-size: 15px; color: var(--usuzumi); }
 .manual .from { display: inline-block; margin: 6px 0 0; padding: 1px 8px; border-radius: 4px; background: var(--matsu-usui); color: var(--matsu); font-size: 13px; font-weight: 700; }
 .manual mark { background: var(--shu-usui); color: var(--shu); font-weight: 700; padding: 0 2px; }
+.manual .sign { display: none; }
 .manual ruby rt { font-size: 0.6em; font-weight: 400; }
 
 footer { max-width: 1080px; margin: 0 auto; padding: 0 16px 32px; font-size: 14px; color: var(--usuzumi); }
@@ -206,4 +208,7 @@ footer p { margin: 0 0 8px; max-width: 46em; }
   #print-sheet li { break-inside: avoid; }
   #print-sheet .manual .do { font-size: 15pt; }
   #print-sheet .manual .why { font-size: 12pt; color: #333; }
+  #print-sheet .manual h3 { font-size: 19pt; }
+  #print-sheet .manual li::before { background: none; color: #000; border: 1.2pt solid #000; }
+  #print-sheet .sign { display: block; margin: 10mm 0 0; }
 }

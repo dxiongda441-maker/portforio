@@ -224,7 +224,8 @@ const Kit = (() => {
         el("ol", {}, manual.steps.map((step) => el("li", {},
           el("p", { class: "do" }, richText(step.text[lang], answers)),
           step.why && el("p", { class: "why" }, richText(step.why[lang], answers)),
-          step.from && el("p", { class: "from no-print", lang: "ja", text: step.from })))));
+          step.from && el("p", { class: "from no-print", lang: "ja", text: step.from })))),
+        el("p", { class: "sign", lang: "ja", text: "確かめた人：＿＿＿＿＿＿＿＿＿＿　　日付：＿＿＿年＿＿月＿＿日" }));
       showMessage(msg, left() ? `あと${left()}つ確認が終わると、紙に出せます` : "", true);
     }
 

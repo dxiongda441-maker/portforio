@@ -403,7 +403,7 @@
       .samples {
         display: grid;
         gap: 22px;
-        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
       }
 
       .sample {
@@ -880,7 +880,7 @@
           <div class="section-head">
             <p class="section-label">Samples</p>
             <h2 id="samples-title">見本</h2>
-            <p>架空のお店を例にした見本です。実際にスマホでも開いて、触ってみてください。</p>
+            <p>架空のお店や宿を例にした見本です。実際にスマホでも開いて、触ってみてください。</p>
           </div>
           <div class="samples">
             <a class="sample" href="../samples/cafe/" target="_blank" rel="noreferrer">
@@ -916,6 +916,18 @@
                 <span class="sample-kind">ランディングページ</span>
                 <h3>琥珀 KOHAKU COFFEE</h3>
                 <p>こだわりを読ませて来店につなげる、縦に長い1ページの見本です。</p>
+                <span class="sample-open">見本を開く ↗</span>
+              </div>
+            </a>
+            <a class="sample" href="../samples/ryokan/" target="_blank" rel="noreferrer">
+              <picture>
+                <source srcset="../assets/portfolio/sample-ryokan.webp" type="image/webp" />
+                <img src="../assets/portfolio/sample-ryokan.jpg" alt="架空の旅館の「帳場ノート」。今夜のお客様と、厨房・客室・送迎への申し送りが並ぶ画面" loading="lazy" decoding="async" width="1280" height="800" />
+              </picture>
+              <div class="sample-body">
+                <span class="sample-kind">AIと仕組みづくり</span>
+                <h3>旅館の帳場ノート</h3>
+                <p>申し送り・口コミ返信・外国語の問い合わせ・日報を1か所に。数字や文章を触って試せます。</p>
                 <span class="sample-open">見本を開く ↗</span>
               </div>
             </a>

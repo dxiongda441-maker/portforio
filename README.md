@@ -110,6 +110,7 @@ GitHub Pagesへ公開されます。手動の操作は不要です。
 | ねむり日誌 | 睡眠日誌（CBT-I）のセルフケアPWA（端末内保存） | `projects/sleep-diary/` |
 | ポモドーロタイマー | 25分集中・5分休憩の作業タイマー | `projects/pomodoro-timer/` |
 | ToDo | 期限・重要マーク・履歴つきのToDoリスト（端末内保存） | `projects/todo/` |
+| 3年目の分かれ道 | 若手の「実績がない」を解くキャリア・シミュレーション（12週） | `projects/sannen-quest/` |
 
 ## 設計上の判断
 

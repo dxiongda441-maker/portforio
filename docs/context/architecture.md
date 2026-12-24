@@ -118,6 +118,7 @@ git show 76ace1e:main.js
 | `maru-log` | Maru Log（○△× 記録帳） | PWA・IndexedDB・CSP で外部通信禁止 | `maru-log-` |
 | `psychology-quest` | 心理学クエスト | 静的 | — |
 | `stats-quest` | 統計クエスト | 静的 | — |
+| `sannen-quest` | 3年目の分かれ道 | 静的・CSP で外部通信禁止 | — |
 | `sleep-diary` | ねむり日誌（睡眠日誌） | PWA・IndexedDB・CSP で外部通信禁止 | `sleep-diary-` |
 | `pomodoro-timer` | ポモドーロタイマー | 静的・CSP | — |
 | `todo` | ToDo | 静的（manifest のみ、SW なし）・localStorage（`todo.` で始まるキー）・CSP で外部通信禁止 | — |
@@ -157,6 +158,8 @@ git show 76ace1e:main.js
 - `stats-quest` は `security-quest` と同じエンジン・同じデータ形式の統計学版（全18章）。`app.js` はコピーで、分野固有の部分
   （`STORAGE_KEY = "stats-quest-v1"`・`SAVE_PREFIX = "ST1."`・称号・文言・参考リンク）だけ書き換えている。
   **エンジンの不具合を直すときは3作品（security-quest / psychology-quest / stats-quest）の `app.js` をすべて直すこと。** 検査は `node tools/check-learning-game.js stats-quest`。経緯は `docs/decisions/0013`。
+- `sannen-quest` は選択型シミュレーション（学習ゲームのエンジンとは別物）。`app.js` 1本に出来事 `EVENTS`・行動 `ACTIONS`・
+  実績の書き方 `SEEDS`・判定 `judge()` が入る。保存は localStorage の `sannen-quest-v1`。`innerHTML` は使わない。経緯は `docs/decisions/0020`。
 
 ### 全作品ページに入っている共通要素
 

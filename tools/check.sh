@@ -35,6 +35,15 @@ for d in projects/*/; do
 done
 ok "sitemap / カード / 共通 <head> を確認した（NG が無ければ全件一致）"
 
+echo "[Cloudflare に配信されるか]"
+# .assetsignore の書き方しだいで、見せたいページまで配信から外れる（0022）
+hidden=$(find index.html 404.html _headers robots.txt sitemap.xml assets service samples projects -type f ! -name '*.md' \
+  | git -c core.excludesFile="$PWD/.assetsignore" check-ignore --no-index --stdin)
+[ -z "$hidden" ] && ok "公開するページと画像が .assetsignore で外れていない" || ng ".assetsignore で配信から外れている: $(echo "$hidden" | tr '\n' ' ')"
+for f in CLAUDE.md docs/memory-guide.md tools/check.sh; do
+  git -c core.excludesFile="$PWD/.assetsignore" check-ignore --no-index -q "$f" && ok "$f は配信しない" || ng "$f が配信されてしまう"
+done
+
 echo "[PWA の Service Worker]"
 for sw in projects/*/sw.js projects/*/service-worker.js; do
   [ -f "$sw" ] || continue

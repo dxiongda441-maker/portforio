@@ -35,3 +35,5 @@
 - `samples/factory/` の画面を変えたら、説明書の画像（`samples/factory/manual/*.webp`）と練習問題の答えも見直す。
 - 説明書の画像だけは `loading="lazy"` と `decoding="async"` を付けない。印刷したときに欠けることがあるため。
 - 説明書の見本は工場だけ。ほかの業種は、必要になったときに同じ形で作る。
+- `.assetsignore` の `tools` が `service/tools/` にも当たり、Cloudflare の確認用 URL で LP だけ 404 になった。
+  `/docs` `/tools` と書いて直下だけを指すように直し、`tools/check.sh` で配信もれを見つけるようにした。GitHub Pages はこのファイルを読まないので影響しない。

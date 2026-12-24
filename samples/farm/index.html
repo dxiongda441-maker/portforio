@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>畑ノート｜農業法人の事務を減らす道具の制作サンプル</title>
+  <meta name="description" content="従業員のいる農園向けに、作業の割り当て・農薬の使用前確認と記録・多言語の手順書・出荷の集計をまとめた道具の制作サンプルです。農園名・薬剤・数字はすべて架空です。">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    :root {
+      --ji: #f7f6ee;
+      --line: #dbd8c6;
+      --omo: #4b5a1c;
+      --omo-usui: #eef1dc;
+      --kui: #b98d56;
+      --kui-fuchi: #8f6a3a;
+    }
+
+    /* 畑に立てる札 */
+    .tatefuda { position: relative; width: 44px; height: 34px; display: grid; place-items: center; margin-bottom: 18px; background: #fffdf4; border: 2px solid var(--kui-fuchi); border-radius: 3px; font-size: 14px; font-weight: 700; line-height: 1; white-space: nowrap; }
+    .tatefuda::after { content: ""; position: absolute; top: 100%; left: 50%; width: 8px; height: 18px; margin-left: -4px; background: var(--kui); border-radius: 0 0 4px 4px; }
+
+    .verdict { border-radius: var(--radius); padding: 16px; border: 1px solid; }
+    .verdict b { display: block; font-size: 18px; line-height: 1.5; }
+    .verdict p { margin: 4px 0 0; }
+    .verdict.ok { background: var(--matsu-usui); border-color: #b5d3c1; }
+    .verdict.ok b { color: var(--matsu); }
+    .verdict.ng { background: var(--shu-usui); border-color: #e6bdb1; }
+    .verdict.ng b { color: var(--shu); }
+
+    /* 1時間あたりの売上の棒 */
+    .bars { margin: 0; padding: 0; list-style: none; }
+    .bars li { padding: 10px 0; border-top: 1px solid var(--line); }
+    .bars li:first-child { border-top: 0; padding-top: 0; }
+    .bars .line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .bars .line b { font-size: 15px; }
+    .bars .line span { font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+    .bars .track { height: 14px; margin: 4px 0; background: var(--omo-usui); border-radius: 0 4px 4px 0; }
+    .bars .fill { height: 100%; background: var(--omo); border-radius: 0 4px 4px 0; }
+    .bars .low .fill { background: var(--shu); }
+    .bars p { margin: 0; font-size: 14px; color: var(--usuzumi); }
+
+    @media (min-width: 860px) {
+      .cols.wide-left { grid-template-columns: 1.2fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sample-bar">
+    これは制作サンプルです。農園名・薬剤・数字はすべて架空です。
+    <a href="../../service/">制作者のサービス紹介へ</a>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <h1>畑ノート</h1>
+      <p>つゆくさ農園（18名）<br>1月20日（水）</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="tabs" aria-label="画面の切り替え"></nav>
+
+    <main>
+      <noscript><p class="alert">この見本を動かすには、ブラウザの JavaScript を有効にしてください。</p></noscript>
+
+      <section class="panel" id="panel-today" aria-labelledby="h-today">
+        <h2 id="h-today">今日の作業</h2>
+        <p class="lead">割り当てを1回入れると、スタッフの言葉の表も同時にできます。農薬の記録とぶつかる収穫は、先に知らせます。</p>
+        <div class="alerts" id="alerts"></div>
+        <div id="today-seg"></div>
+        <ul class="rows" id="tasks"></ul>
+        <div class="actions"><button class="btn" type="button" id="print">この表を紙に出す</button></div>
+      </section>
+
+      <section class="panel" id="panel-spray" aria-labelledby="h-spray" hidden>
+        <h2 id="h-spray">農薬を使う前の確認</h2>
+        <p class="lead">混ぜる前に、作物・濃さ・回数・収穫日をラベルの決まりと見比べます。選び直して試してみてください。</p>
+        <div class="cols">
+          <div class="box">
+            <h3>これから使う農薬</h3>
+            <div class="fields" id="spray-fields"></div>
+          </div>
+          <div>
+            <div id="verdict" role="status"></div>
+            <div class="box" style="margin-top:16px">
+              <h3>見比べた結果</h3>
+              <ul class="point" id="points"></ul>
+              <div class="actions">
+                <button class="btn btn-main" type="button" id="spray-save">使ったので記録する</button>
+                <p class="msg" id="spray-msg" role="status"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="box" style="margin-top:16px">
+          <h3>これまでの記録</h3>
+          <ul class="rows" id="records" style="margin:0"></ul>
+          <div class="actions"><button class="btn" type="button" id="records-print">記録を紙に出す</button></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-manual" aria-labelledby="h-manual" hidden>
+        <h2 id="h-manual">ベテランの作業を手順書にする</h2>
+        <p class="lead">作業中の話を録音して、手順書の形に直します。初めての人にも、スタッフの言葉で渡せます。</p>
+        <div id="manual"></div>
+      </section>
+
+      <section class="panel" id="panel-ship" aria-labelledby="h-ship" hidden>
+        <h2 id="h-ship">出荷と手間</h2>
+        <p class="lead">出荷の数と作業時間から、品目ごとの「1時間あたりの売上」を出します。数字を変えて試してみてください。</p>
+        <div class="cols wide-left">
+          <div class="box" id="ship-fields"><h3>先週（1月11日〜17日）</h3></div>
+          <div>
+            <div class="box">
+              <h3>1時間あたりの売上</h3>
+              <ul class="bars" id="bars"></ul>
+              <p class="fine">資材・箱・燃料の費用は入っていません。品目をやめるかどうかは、この数字だけでは決められません。</p>
+            </div>
+            <div class="box">
+              <h3>会議で読む文章</h3>
+              <p class="report-text" id="ship-text"></p>
+              <div class="actions">
+                <button class="btn btn-main" type="button" id="ship-copy">文章をコピー</button>
+                <p class="msg" id="ship-msg" role="status"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-effect" aria-labelledby="h-effect" hidden>
+        <h2 id="h-effect">減る時間の見積もり</h2>
+        <p class="lead">入っているのは例の数字です。農園の件数と時間に書き換えてください。</p>
+        <div id="effect"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>薬剤A・B・Cは架空の農薬で、使い方の数字も例です。実際に使うときは、必ずその農薬のラベルを確かめてください。</p>
+    <p>手順書と翻訳は、あらかじめ用意した例です。実際の導入では、AIが下書きし、農園の方が確かめてから使います。インドネシア語は、母語の人の確認を受けていない例文です。</p>
+    <p>ここに入力した内容は、どこにも送られず、保存もされません。</p>
+    <p>Sample by オルタ</p>
+  </footer>
+
+  <script src="../kit/kit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

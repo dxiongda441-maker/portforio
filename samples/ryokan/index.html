@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>帳場ノート｜旅館の事務を減らす道具の制作サンプル</title>
+  <meta name="description" content="小さな旅館向けに、申し送り・口コミ返信・外国語の問い合わせ・日報をまとめた道具の制作サンプルです。宿名・お客様・数字はすべて架空です。">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    :root {
+      --omo: #1c4358;
+      --omo-usui: #e3ecf0;
+      --midashi: var(--mincho);
+      --kifuda: #ead8b1;
+      --kifuda-fuchi: #c9ae78;
+      --kifuda-ji: #48341a;
+    }
+
+    /* 部屋の木札 */
+    .fuda { position: relative; width: 44px; height: 62px; display: grid; place-items: center; padding-top: 8px; background: var(--kifuda); border: 1px solid var(--kifuda-fuchi); border-radius: 3px; color: var(--kifuda-ji); font: 700 22px/1 var(--mincho); }
+    .fuda::before { content: ""; position: absolute; top: 6px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--shiro); box-shadow: inset 0 0 0 1px var(--kifuda-fuchi); }
+  </style>
+</head>
+<body>
+  <div class="sample-bar">
+    これは制作サンプルです。宿名・お客様・数字はすべて架空です。
+    <a href="../../service/">制作者のサービス紹介へ</a>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <h1>帳場ノート</h1>
+      <p>湯宿 ほたる野（全8室）<br>1月20日（水）</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="tabs" aria-label="画面の切り替え"></nav>
+
+    <main>
+      <noscript><p class="alert">この見本を動かすには、ブラウザの JavaScript を有効にしてください。</p></noscript>
+
+      <section class="panel" id="panel-today" aria-labelledby="h-today">
+        <h2 id="h-today">今夜のお客様</h2>
+        <p class="lead">予約の一覧は1つだけ。厨房・客室・送迎の申し送りは、そこから自動で分かれます。</p>
+        <div class="alerts" id="alerts"></div>
+        <dl class="counts" id="counts"></dl>
+        <div id="view-seg"></div>
+        <ul class="rows" id="guest-list"></ul>
+        <div class="actions"><button class="btn" type="button" id="print">この表を紙に出す</button></div>
+      </section>
+
+      <section class="panel" id="panel-reviews" aria-labelledby="h-reviews" hidden>
+        <h2 id="h-reviews">口コミへの返信</h2>
+        <p class="lead">下書きができた状態から始まります。読んで、直して、貼り付けるだけです。</p>
+        <div class="picker across" id="review-picker" role="group" aria-label="口コミを選ぶ"></div>
+        <div id="review-detail"></div>
+      </section>
+
+      <section class="panel" id="panel-inquiries" aria-labelledby="h-inquiries" hidden>
+        <h2 id="h-inquiries">外国語の問い合わせ</h2>
+        <p class="lead">先に決めておいた「宿の決まり」だけを使って下書きします。決まりに無いことは、勝手に約束しません。</p>
+        <div class="picker across" id="inquiry-picker" role="group" aria-label="問い合わせを選ぶ"></div>
+        <div id="inquiry-detail"></div>
+      </section>
+
+      <section class="panel" id="panel-report" aria-labelledby="h-report" hidden>
+        <h2 id="h-report">日報</h2>
+        <p class="lead">数字を入れると、集計と報告文がその場でできます。数字を変えて試してみてください。</p>
+        <div class="cols">
+          <div class="box">
+            <h3>昨日（1月19日）の数字</h3>
+            <div class="fields" id="report-fields"></div>
+          </div>
+          <div>
+            <div class="box">
+              <h3>集計</h3>
+              <dl class="results" id="report-results"></dl>
+              <p class="msg ng" id="report-error" role="status"></p>
+            </div>
+            <div class="box">
+              <h3>家族・スタッフへ送る報告文</h3>
+              <p class="report-text" id="report-text"></p>
+              <div class="actions">
+                <button class="btn btn-main" type="button" id="report-copy">報告文をコピー</button>
+                <p class="msg" id="report-msg" role="status"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-effect" aria-labelledby="h-effect" hidden>
+        <h2 id="h-effect">減る時間の見積もり</h2>
+        <p class="lead">入っているのは例の数字です。お宿の件数と時間に書き換えてください。</p>
+        <div id="effect"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>この見本の返信文は、あらかじめ用意した例です。実際の導入では、口コミや問い合わせをもとにAIが下書きし、送る前に必ず宿の方が確かめます。</p>
+    <p>ここに入力した内容は、どこにも送られず、保存もされません。</p>
+    <p>Sample by オルタ</p>
+  </footer>
+
+  <script src="../kit/kit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

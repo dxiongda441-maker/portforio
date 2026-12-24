@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>工場ノート｜小さな工場の事務を減らす道具の制作サンプル</title>
+  <meta name="description" content="小さな塗装工場向けに、薬品の台帳・SDSの読み取り・手順書・日報をまとめた道具の制作サンプルです。会社名・薬品・数字はすべて架空です。">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    :root {
+      --omo: #353c45;
+      --omo-usui: #e9ecef;
+      --anzen-ki: #f2b90c;
+      --hishi: #c8321f;
+    }
+
+    /* 通路の区画線 */
+    .masthead { border-bottom: 5px solid var(--anzen-ki); }
+    @media (max-width: 859px) { .tabs a[aria-current] { border-top-color: var(--anzen-ki); } }
+
+    /* 缶に貼る危険表示のひし形 */
+    .hishi { position: relative; width: 44px; height: 44px; display: grid; place-items: center; font-size: 15px; font-weight: 700; line-height: 1; }
+    .hishi::before { content: ""; position: absolute; inset: 7px; background: var(--shiro); border: 3px solid var(--hishi); transform: rotate(45deg); }
+    .hishi span { position: relative; }
+
+    .rows details { grid-column: 2; margin-top: 8px; }
+    .rows summary { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border: 1.5px solid var(--omo); border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
+    .rows summary::-webkit-details-marker { display: none; }
+    .rows details > div { margin-top: 12px; }
+    .rows .state { margin-left: 8px; }
+    .rows textarea { font-size: 15px; }
+
+    .diff { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; }
+    .diff th, .diff td { padding: 8px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .diff thead th { background: var(--ji); font-size: 13px; }
+    .diff td:last-child { background: #fff8df; }
+
+    /* SDS の原本 */
+    .paper { background: #fffefa; border: 1px solid #cfcab9; padding: 18px 16px; font-size: 14px; line-height: 1.75; }
+    .paper h3 { margin: 0 0 10px; font-size: 16px; text-align: center; }
+    .paper section { padding: 8px; border-top: 1px solid #ddd8c8; }
+    .paper h4 { margin: 0; font-size: 14px; }
+    .paper p { margin: 2px 0 0; }
+    .paper section.hit { background: #fff0b8; box-shadow: inset 4px 0 0 var(--anzen-ki); }
+
+    .reading { margin: 0; padding: 0; list-style: none; }
+    .reading li { padding: 12px 0; border-top: 1px solid var(--line); }
+    .reading li:first-child { border-top: 0; padding-top: 0; }
+    .reading .what { margin: 0; font-size: 13px; color: var(--usuzumi); }
+    .reading .value { margin: 0; font-weight: 700; }
+    .reading .where { padding: 0; border: 0; background: none; color: var(--omo); font-size: 13px; text-decoration: underline; cursor: pointer; min-height: 32px; }
+    .reading input[type="text"] { margin-top: 6px; }
+    .reading .quote { margin: 4px 0 6px; padding: 8px 12px; background: #fff0b8; font-size: 14px; line-height: 1.75; }
+
+    @media (min-width: 860px) {
+      .rows details { grid-column: 2 / 4; }
+      .paper { position: sticky; top: 24px; }
+      .reading .quote { display: none; }
+      .quad { grid-template-columns: repeat(4, 1fr); }
+      .cols.wide-left { grid-template-columns: 1.4fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sample-bar">
+    これは制作サンプルです。会社名・薬品・数字はすべて架空です。
+    <a href="../../service/">制作者のサービス紹介へ</a>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <h1>工場ノート</h1>
+      <p>つばくろ塗装工業（24名）<br>1月20日（水）</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="tabs" aria-label="画面の切り替え"></nav>
+
+    <main>
+      <noscript><p class="alert">この見本を動かすには、ブラウザの JavaScript を有効にしてください。</p></noscript>
+
+      <section class="panel" id="panel-ledger" aria-labelledby="h-ledger">
+        <h2 id="h-ledger">薬品の台帳</h2>
+        <p class="lead">SDS（薬品の説明書）の日付と、リスクアセスメントの日付を見比べて、手当てが要る薬品だけを知らせます。</p>
+        <dl class="counts" id="counts"></dl>
+        <div id="ledger-seg"></div>
+        <ul class="rows" id="ledger"></ul>
+        <div class="box">
+          <h3>この会社の決まり</h3>
+          <ul class="plain-list">
+            <li>SDSの発行から5年を過ぎたら、仕入先に最新版かどうかを確かめる</li>
+            <li>SDSが新しくなったら、リスクアセスメントを見直す</li>
+            <li>新しい薬品は、リスクアセスメントが終わるまで現場に出さない</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-sds" aria-labelledby="h-sds" hidden>
+        <h2 id="h-sds">SDSの読み取り</h2>
+        <p class="lead">届いたSDSから、台帳に要るところだけを抜き出しました。原本と見比べて、合っていれば印を付けてください。</p>
+        <div class="cols">
+          <div class="paper" id="paper"></div>
+          <div class="box">
+            <h3>読み取った内容</h3>
+            <ul class="reading" id="reading"></ul>
+            <div class="actions">
+              <button class="btn btn-main" type="button" id="register">台帳に載せる</button>
+              <p class="msg" id="register-msg" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-manual" aria-labelledby="h-manual" hidden>
+        <h2 id="h-manual">ベテランの作業を手順書にする</h2>
+        <p class="lead">作業中の話を録音して、手順書の形に直します。どこから取った内容かが、手順ごとに残ります。</p>
+        <div id="manual"></div>
+      </section>
+
+      <section class="panel" id="panel-report" aria-labelledby="h-report" hidden>
+        <h2 id="h-report">検査の日報</h2>
+        <p class="lead">不良の数を入れると、朝礼で読む報告文ができます。数字を変えて試してみてください。</p>
+        <div class="cols wide-left">
+          <div class="box" id="report-fields"><h3>昨日（1月19日）の検査</h3></div>
+          <div>
+            <div class="box">
+              <h3>集計</h3>
+              <dl class="results" id="report-results"></dl>
+            </div>
+            <div class="box">
+              <div class="field">
+                <label for="cause">原因と手当て（現場で書き入れる）</label>
+                <input type="text" id="cause" placeholder="例：ガンが近すぎた。治具に印">
+              </div>
+            </div>
+            <div class="box">
+              <h3>朝礼の報告文</h3>
+              <p class="report-text" id="report-text"></p>
+              <div class="actions">
+                <button class="btn btn-main" type="button" id="report-copy">報告文をコピー</button>
+                <p class="msg" id="report-msg" role="status"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-effect" aria-labelledby="h-effect" hidden>
+        <h2 id="h-effect">減る時間の見積もり</h2>
+        <p class="lead">入っているのは例の数字です。御社の件数と時間に書き換えてください。</p>
+        <div id="effect"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>読み取りの結果・手順書・下書きは、あらかじめ用意した例です。実際の導入では、AIが下書きし、会社の担当の方が確かめてから使います。リスクアセスメントの判断は、必ず会社の化学物質管理者が行います。</p>
+    <p>ベトナム語の手順書は、母語の人の確認を受けていない例文です。</p>
+    <p>ここに入力した内容は、どこにも送られず、保存もされません。</p>
+    <p>Sample by オルタ</p>
+  </footer>
+
+  <script src="../kit/kit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

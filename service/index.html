@@ -406,6 +406,19 @@
         grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       }
 
+      .samples-wide {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+      }
+
+      .samples-head {
+        font-size: 18px;
+        margin: 0 0 16px;
+      }
+
+      .samples + .samples-head {
+        margin-top: 44px;
+      }
+
       .sample {
         background: var(--card);
         border: 1px solid var(--line);
@@ -443,6 +456,11 @@
         font-size: 12px;
         font-weight: 700;
         letter-spacing: 0.08em;
+      }
+
+      .sample-body h4 {
+        font-size: 18px;
+        margin: 0;
       }
 
       .sample-body p {
@@ -880,8 +898,9 @@
           <div class="section-head">
             <p class="section-label">Samples</p>
             <h2 id="samples-title">見本</h2>
-            <p>架空のお店を例にした見本です。実際にスマホでも開いて、触ってみてください。</p>
+            <p>架空のお店や会社を例にした見本です。実際にスマホでも開いて、触ってみてください。</p>
           </div>
+          <h3 class="samples-head">ホームページとInstagram</h3>
           <div class="samples">
             <a class="sample" href="../samples/cafe/" target="_blank" rel="noreferrer">
               <picture>
@@ -890,7 +909,7 @@
               </picture>
               <div class="sample-body">
                 <span class="sample-kind">ホームページ制作</span>
-                <h3>焼き菓子とコーヒー ことり舎</h3>
+                <h4>焼き菓子とコーヒー ことり舎</h4>
                 <p>メニュー・営業日・アクセスを1ページに。19,800円プランの見本です。</p>
                 <span class="sample-open">見本を開く ↗</span>
               </div>
@@ -902,7 +921,7 @@
               </picture>
               <div class="sample-body">
                 <span class="sample-kind">Instagram運用</span>
-                <h3>毎月お渡しするもの</h3>
+                <h4>毎月お渡しするもの</h4>
                 <p>プロフィールの整え方、投稿カレンダー、文字入り画像、月次報告の見本です。</p>
                 <span class="sample-open">見本を開く ↗</span>
               </div>
@@ -914,8 +933,59 @@
               </picture>
               <div class="sample-body">
                 <span class="sample-kind">ランディングページ</span>
-                <h3>琥珀 KOHAKU COFFEE</h3>
+                <h4>琥珀 KOHAKU COFFEE</h4>
                 <p>こだわりを読ませて来店につなげる、縦に長い1ページの見本です。</p>
+                <span class="sample-open">見本を開く ↗</span>
+              </div>
+            </a>
+          </div>
+          <h3 class="samples-head">事務を減らす道具</h3>
+          <div class="samples samples-wide">
+            <a class="sample" href="../samples/factory/" target="_blank" rel="noreferrer">
+              <picture>
+                <source srcset="../assets/portfolio/sample-factory.webp" type="image/webp" />
+                <img src="../assets/portfolio/sample-factory.jpg" alt="架空の塗装工場の「工場ノート」。薬品ごとに、SDSとリスクアセスメントの日付と手当てが並ぶ画面" loading="lazy" decoding="async" width="1280" height="800" />
+              </picture>
+              <div class="sample-body">
+                <span class="sample-kind">AIと仕組みづくり</span>
+                <h4>工場ノート</h4>
+                <p>薬品（SDS）の台帳・ベテランの作業の手順書・検査の日報を1か所に。数字や文章を触って試せます。</p>
+                <span class="sample-open">見本を開く ↗</span>
+              </div>
+            </a>
+            <a class="sample" href="../samples/farm/" target="_blank" rel="noreferrer">
+              <picture>
+                <source srcset="../assets/portfolio/sample-farm.webp" type="image/webp" />
+                <img src="../assets/portfolio/sample-farm.jpg" alt="架空の農園の「畑ノート」。収穫できない畑の知らせと、畑ごとの今日の作業が並ぶ画面" loading="lazy" decoding="async" width="1280" height="800" />
+              </picture>
+              <div class="sample-body">
+                <span class="sample-kind">AIと仕組みづくり</span>
+                <h4>畑ノート</h4>
+                <p>作業の割り当て・農薬の使用前確認・スタッフの言葉の手順書・出荷の集計を1か所に。選んで、書き換えて試せます。</p>
+                <span class="sample-open">見本を開く ↗</span>
+              </div>
+            </a>
+            <a class="sample" href="../samples/ryokan/" target="_blank" rel="noreferrer">
+              <picture>
+                <source srcset="../assets/portfolio/sample-ryokan.webp" type="image/webp" />
+                <img src="../assets/portfolio/sample-ryokan.jpg" alt="架空の旅館の「帳場ノート」。今夜のお客様と、厨房・客室・送迎への申し送りが並ぶ画面" loading="lazy" decoding="async" width="1280" height="800" />
+              </picture>
+              <div class="sample-body">
+                <span class="sample-kind">AIと仕組みづくり</span>
+                <h4>旅館の帳場ノート</h4>
+                <p>申し送り・口コミ返信・外国語の問い合わせ・日報を1か所に。数字や文章を触って試せます。</p>
+                <span class="sample-open">見本を開く ↗</span>
+              </div>
+            </a>
+            <a class="sample" href="../samples/construction/" target="_blank" rel="noreferrer">
+              <picture>
+                <source srcset="../assets/portfolio/sample-construction.webp" type="image/webp" />
+                <img src="../assets/portfolio/sample-construction.jpg" alt="架空の工務店の「現場ノート」。コンクリート打設の前に足りない写真の知らせと、仕分けた工事写真が並ぶ画面" loading="lazy" decoding="async" width="1280" height="800" />
+              </picture>
+              <div class="sample-body">
+                <span class="sample-kind">AIと仕組みづくり</span>
+                <h4>現場ノート</h4>
+                <p>工事写真の仕分け・日報・見積を1か所に。足りない写真や、古い仕入れ値に気づけます。触って試せます。</p>
                 <span class="sample-open">見本を開く ↗</span>
               </div>
             </a>

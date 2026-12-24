@@ -13,6 +13,8 @@
 index.html                  トップページ（HTML + CSS を1ファイルに同梱）。サービスページへの入口
 service/index.html          サービス紹介（料金・見本・流れ・問い合わせ）。1ファイル完結・script 0 個（0008）
 samples/<業種>/             営業用の見本（架空の店舗）。noindex・sitemap に載せない（0008）
+                            cafe=サイトと Instagram。ほかは触って試す業務の道具（app.js あり。0020）
+samples/kit/                触って試す見本の共通部品（kit.js / kit.css。0021）
 _headers                    Cloudflare 用の HTTP ヘッダー。GitHub Pages では無視される（0009）
 wrangler.jsonc / .assetsignore  Cloudflare 用の設定と、配信しないファイルの一覧（0009）
 404.html                    404 ページ

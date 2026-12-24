@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>現場ノート｜小さな工務店の事務を減らす道具の制作サンプル</title>
+  <meta name="description" content="小さな工務店向けに、工事写真の仕分け・日報・見積をまとめた道具の制作サンプルです。会社名・現場・数字はすべて架空です。">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../kit/kit.css">
+  <style>
+    :root {
+      --ji: #f5f4f0;
+      --line: #d9d6cc;
+      --omo: #1f4a3d;
+      --omo-usui: #e4eee9;
+      --waku: #b98a52;
+    }
+
+    /* 工事黒板の木枠 */
+    .masthead { border-top: 5px solid var(--waku); border-bottom: 5px solid var(--waku); }
+
+    .photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .photos li { display: flex; flex-direction: column; background: var(--shiro); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .photos li.unsure { border: 2px solid var(--shu); }
+    .photos svg { display: block; width: 100%; height: auto; }
+    .photos .cap { display: flex; flex-direction: column; flex: 1; gap: 4px; padding: 10px 12px 12px; font-size: 13px; line-height: 1.6; color: var(--usuzumi); }
+    .photos .cap p { margin: 0; }
+    .photos .cap .must { color: var(--shu); font-weight: 700; }
+    .photos .field { margin-top: auto; padding-top: 4px; }
+    .photos .field label { font-size: 13px; }
+    .photos select { padding: 6px 8px; font-size: 15px; }
+
+    .talk { margin: 0; padding: 0; list-style: none; }
+    .talk li { padding: 10px 0; border-top: 1px solid var(--line); }
+    .talk li:first-child { border-top: 0; }
+    .talk p { margin: 0; }
+    .talk .by { font-size: 13px; color: var(--usuzumi); }
+
+    .stale { display: inline-block; margin: 0 0 8px; padding: 1px 8px; border-radius: 4px; background: var(--shu-usui); color: var(--shu); font-size: 13px; font-weight: 700; }
+    .quote-sheet { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+    .quote-sheet th, .quote-sheet td { padding: 8px 4px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+    .quote-sheet th:first-child, .quote-sheet td:first-child { text-align: left; }
+    .quote-sheet td:not(:first-child), .quote-sheet tfoot th { white-space: nowrap; }
+    .quote-sheet thead th { font-size: 13px; color: var(--usuzumi); }
+    .quote-sheet tfoot tr:last-child th, .quote-sheet tfoot tr:last-child td { border-bottom: 0; font-size: 17px; font-weight: 700; }
+    .quote-name { margin: 0 0 8px; font-size: 14px; }
+
+    /* 写真台帳（紙に出すとき） */
+    .album { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+    .album figure { margin: 0; break-inside: avoid; border: 1px solid #888; }
+    .album svg { display: block; width: 100%; height: auto; }
+    .album figcaption { padding: 2mm 3mm; font-size: 10.5pt; line-height: 1.6; }
+
+    @media (min-width: 860px) {
+      .photos { grid-template-columns: repeat(4, 1fr); }
+      .cols.wide-left { grid-template-columns: 1.15fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sample-bar">
+    これは制作サンプルです。会社名・現場・数字はすべて架空です。
+    <a href="../../service/">制作者のサービス紹介へ</a>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <h1>現場ノート</h1>
+      <p>やまばと工務店（12名）<br>1月20日（水）</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="tabs" aria-label="画面の切り替え"></nav>
+
+    <main>
+      <noscript><p class="alert">この見本を動かすには、ブラウザの JavaScript を有効にしてください。</p></noscript>
+
+      <section class="panel" id="panel-photos" aria-labelledby="h-photos">
+        <h2 id="h-photos">工事写真の仕分け</h2>
+        <p class="lead">スマホから届いた写真を、黒板の字と写り方で場所ごとに分けます。隠れて撮れなくなる前に、足りない写真を知らせます。</p>
+        <div id="site-seg"></div>
+        <div class="alerts" id="photo-alerts" style="margin-top:16px"></div>
+        <dl class="counts" id="photo-counts"></dl>
+        <ul class="photos" id="photos"></ul>
+        <div class="cols" style="margin-top:16px">
+          <div class="box">
+            <h3 id="need-title"></h3>
+            <ul class="point" id="need"></ul>
+          </div>
+          <div class="box">
+            <h3>現場へ送る文章</h3>
+            <p class="report-text" id="ask-text"></p>
+            <div class="actions">
+              <button class="btn btn-main" type="button" id="ask-copy">文章をコピー</button>
+              <button class="btn" type="button" id="album">写真台帳を紙に出す</button>
+              <p class="msg" id="photo-msg" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-report" aria-labelledby="h-report" hidden>
+        <h2 id="h-report">日報</h2>
+        <p class="lead">現場から届いた短いメッセージを、1枚の日報にまとめます。誰の何時の話かも残ります。</p>
+        <div class="cols">
+          <div>
+            <div class="box">
+              <h3>今日届いたメッセージ（T様邸）</h3>
+              <ul class="talk" id="talk"></ul>
+            </div>
+          </div>
+          <div class="box">
+            <h3>日報の下書き</h3>
+            <div id="daily"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-quote" aria-labelledby="h-quote" hidden>
+        <h2 id="h-quote">見積</h2>
+        <p class="lead">前の見積から似た工事の単価を持ってきました。仕入れ値が古い項目は、確かめるまで見積書に出せません。</p>
+        <div class="cols wide-left">
+          <div class="box" id="quote-items"><h3>H様邸　外壁の塗り替え・雨どい交換</h3></div>
+          <div>
+            <div class="box">
+              <h3>もうけの確認（お客様には出ません）</h3>
+              <dl class="results" id="margin"></dl>
+              <div class="field" id="target-field"></div>
+            </div>
+            <div class="box">
+              <h3>お客様に出す見積書</h3>
+              <div id="quote-sheet"></div>
+              <div class="actions">
+                <button class="btn btn-main" type="button" id="quote-print">見積書を紙に出す</button>
+                <p class="msg" id="quote-msg" role="status"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-effect" aria-labelledby="h-effect" hidden>
+        <h2 id="h-effect">減る時間の見積もり</h2>
+        <p class="lead">入っているのは例の数字です。御社の件数と時間に書き換えてください。</p>
+        <div id="effect"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>写真は絵で代用しています。仕分けの結果と日報は、あらかじめ用意した例です。実際の導入では、AIが分けて下書きし、会社の方が確かめてから使います。</p>
+    <p>要る写真の種類は、工事や提出先によって違います。実際の導入では、御社の決まりと提出先の要領に合わせます。</p>
+    <p>ここに入力した内容は、どこにも送られず、保存もされません。</p>
+    <p>Sample by オルタ</p>
+  </footer>
+
+  <script src="../kit/kit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
